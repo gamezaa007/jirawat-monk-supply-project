@@ -39,10 +39,16 @@
 2. เติมคำตอบจากบทสัมภาษณ์ในหน้า "เกี่ยวกับร้าน" ตรงช่องที่ไฮไลต์ `[ใส่จากคลิปสัมภาษณ์]`
 3. (ถ้าอาจารย์ต้องการไฟล์ Power BI) ทำตาม `07_Dashboard_PowerBI/คู่มือทำ_Dashboard_PowerBI.md`
 
+## ใช้ Laragon 6.0 (เวอร์ชันฟรีตัวสุดท้าย)
+Laragon 7 ขึ้นไปต้องใช้ license ถ้าไม่อยากซื้อ ให้ใช้ไฟล์ `laragon.exe` ของ **6.0.0** แทน (โฟลเดอร์ PHP / MySQL / Apache เดิมใช้ต่อได้ เว็บและฐานข้อมูลไม่หาย)
+1. เปิด Laragon > **Stop All** > คลิกขวาที่ไอคอน Laragon ตรง taskbar > **Exit**
+2. เปลี่ยนชื่อ `C:\laragon\laragon.exe` เป็น `laragon_8.9_backup.exe`
+3. ดาวน์โหลด https://github.com/leokhoa/laragon/releases/download/6.0.0/laragon.exe แล้ววางไว้ที่ `C:\laragon\`
+4. เปิด `C:\laragon\laragon.exe` > **Start All** > เข้า http://localhost/jirawat/
+5. กันไม่ให้ winget อัปเดตกลับเป็นตัวใหม่: `winget pin add --id LeNgocKhoa.Laragon`
+
 ## ติดตั้งบนเครื่องอื่น
-```powershell
-winget install --id LeNgocKhoa.Laragon -e
-```
+ดาวน์โหลดตัวติดตั้งฟรี Laragon 6.0: https://github.com/leokhoa/laragon/releases/download/6.0.0/laragon-wamp.exe
 1. Laragon > Start All > Menu > Quick app > **WordPress** > ตั้งชื่อ `jirawat`
 2. เปิด http://jirawat.test ทำตามหน้าติดตั้ง
 3. คัดลอก `03_เว็บไซต์_WordPress/ปลั๊กอิน/jirawat-site-setup` ไปที่ `wp-content/plugins/` แล้วเปิดใช้ **Jirawat Site Setup** ในหน้า Plugins
