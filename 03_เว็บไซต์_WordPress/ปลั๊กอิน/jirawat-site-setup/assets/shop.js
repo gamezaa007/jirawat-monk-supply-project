@@ -2,7 +2,7 @@
 (function () {
   const S = window.JW_SHOP;
   if (!S) return;
-  const t = S.t, KEY = 'jw_cart_v1';
+  const t = S.t, KEY = 'jw_cart_v2';
   const fmt = n => n.toLocaleString('en-US');
   const el = (tag, props, ...kids) => {
     const e = Object.assign(document.createElement(tag), props || {});
@@ -13,13 +13,21 @@
   const load = () => {
     try {
       const c = JSON.parse(localStorage.getItem(KEY) || '[]');
-      cart = (Array.isArray(c) ? c : []).filter(i => i && S.names[i.id] && i.qty > 0 && i.price >= 0);
+      cart = (Array.isArray(c) ? c : []).filter(i => i && S.names[i.id] && i.qty > 0 && Number.isInteger(i.o))
+        .map(i => ({ ...i, o: S.opts[i.id][i.o] ? i.o : 0 }));
     } catch (e) { cart = []; }
   };
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(cart)); } catch (e) { /* โหมดส่วนตัว */ } };
   const count = () => cart.reduce((a, i) => a + i.qty, 0);
-  const total = () => cart.reduce((a, i) => a + i.qty * i.price, 0);
-  const label = i => (i.price ? fmt(i.price) + ' ' + t.baht : t.ask);
+  /* i.o = ลำดับตัวเลือกราคา เก็บแค่ลำดับ ราคาและภาษาจึงตรงกับข้อมูลล่าสุดเสมอ */
+  const opt = i => S.opts[i.id][i.o];
+  const money = (min, max, up) => [up && t.from, fmt(min) + (max > min ? '–' + fmt(max) : ''), t.baht].filter(Boolean).join(' ') + (up ? t.up : '');
+  const price = i => (opt(i) ? money(opt(i).min, opt(i).max, opt(i).up) : t.ask);
+  const label = i => (opt(i) && opt(i).l ? opt(i).l + ': ' : '') + price(i);
+  const total = () => {
+    const c = cart.filter(opt), sum = k => c.reduce((a, i) => a + i.qty * opt(i)[k], 0);
+    return money(sum('min'), sum('max'), c.some(i => opt(i).up));
+  };
 
   /* ปุ่มลอย + แผงรถเข็น */
   const badge = el('span', { className: 'jw-cart-n' });
@@ -45,8 +53,8 @@
   const text = () => {
     const l = [t.hello, ''];
     cart.forEach((i, n) => l.push((n + 1) + '. ' + S.names[i.id] + ' (' + label(i) + ') x ' + i.qty));
-    l.push('', t.total + ': ' + fmt(total()) + ' ' + t.baht);
-    if (cart.some(i => !i.price)) l.push('(' + t.plusAsk + ')');
+    l.push('', t.total + ': ' + total());
+    if (cart.some(i => !opt(i))) l.push('(' + t.plusAsk + ')');
     return l.join('\n');
   };
   async function copy() {
@@ -90,8 +98,8 @@
       foot.replaceChildren(el('p', { textContent: t.empty }), el('a', { className: 'jw-cart-main', href: S.shop, textContent: t.browse, onclick: () => dlg.close() }));
       return;
     }
-    const kids = [el('p', { className: 'jw-cart-total' }, el('span', { textContent: t.total }), el('strong', { textContent: fmt(total()) + ' ' + t.baht }))];
-    if (cart.some(i => !i.price)) kids.push(el('p', { className: 'jw-cart-small', textContent: t.plusAsk }));
+    const kids = [el('p', { className: 'jw-cart-total' }, el('span', { textContent: t.total }), el('strong', { textContent: total() }))];
+    if (cart.some(i => !opt(i))) kids.push(el('p', { className: 'jw-cart-small', textContent: t.plusAsk }));
     kids.push(
       el('a', { className: 'jw-cart-main is-line', href: S.line, target: '_blank', rel: 'noreferrer noopener', textContent: t.send, onclick: copy }),
       el('div', { className: 'jw-cart-more' },
@@ -108,10 +116,10 @@
     let timer;
     btn.onclick = () => {
       load();
-      const id = +c.dataset.id, price = +(sel ? sel.value : c.dataset.price);
-      const hit = cart.find(i => i.id === id && i.price === price);
+      const id = +c.dataset.id, o = sel ? +sel.value : 0;
+      const hit = cart.find(i => i.id === id && i.o === o);
       if (hit) hit.qty = Math.min(999, hit.qty + 1);
-      else cart.push({ id, price, qty: 1 });
+      else cart.push({ id, o, qty: 1 });
       save();
       draw();
       btn.textContent = t.added;
@@ -126,9 +134,15 @@
     cats.forEach(c => { c.hidden = !!slug && c.dataset.cat !== slug; });
   };
   chips.forEach(c => { c.onclick = () => show(c.dataset.cat); });
+  const fromHash = () => cats.find(x => '#' + x.id === decodeURIComponent(location.hash));
+  if (cats.length) { // เปิดหน้ามาแสดงทีละหมวด: หมวดจากลิงก์เมนู หรือหมวดแรก
+    const c = fromHash();
+    show((c || cats[0]).dataset.cat);
+    if (c) c.scrollIntoView();
+  }
   addEventListener('hashchange', () => { // เมนูย่อยชี้มาที่หมวดซึ่งอาจถูกซ่อนอยู่
-    const c = cats.find(x => '#' + x.id === decodeURIComponent(location.hash));
-    if (c && c.hidden) { show(''); c.scrollIntoView(); }
+    const c = fromHash();
+    if (c) { show(c.dataset.cat); c.scrollIntoView(); }
   });
   addEventListener('storage', e => { if (e.key === KEY) { load(); draw(); } });
   load();
