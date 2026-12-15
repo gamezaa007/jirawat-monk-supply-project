@@ -15,6 +15,8 @@ define( 'JIRAWAT_DIR', plugin_dir_path( __FILE__ ) );
 define( 'JIRAWAT_URL', plugin_dir_url( __FILE__ ) );
 define( 'JIRAWAT_VER', '2.0.0' );
 
+require JIRAWAT_DIR . 'i18n/i18n.php';
+
 register_activation_hook( __FILE__, 'jirawat_setup_run' );
 
 /* ---------- ฟอนต์ + ดีไซน์ (โหลดทุกหน้า และในหน้าแก้ไข) ---------- */
@@ -36,6 +38,9 @@ function jirawat_dashboard_shortcode() {
 	$csv  = JIRAWAT_URL . 'assets/' . ( $real ? 'survey.csv' : 'survey_SIMULATED.csv' );
 	wp_enqueue_script( 'chartjs', JIRAWAT_URL . 'assets/chart.umd.min.js', array(), '4.4.1', true );
 	wp_enqueue_script( 'jirawat-dashboard', JIRAWAT_URL . 'assets/dashboard.js', array( 'chartjs' ), (string) filemtime( JIRAWAT_DIR . 'assets/dashboard.js' ), true );
+	if ( jirawat_is_en() ) {
+		wp_add_inline_script( 'jirawat-dashboard', 'window.JW_I18N = ' . wp_json_encode( jirawat_dashboard_dict() ) . ';', 'before' );
+	}
 	$card = function ( $id, $title, $wide = '' ) {
 		return '<figure class="jw-chart' . ( $wide ? ' is-' . $wide : '' ) . '"><figcaption>' . esc_html( $title ) . '</figcaption><div class="jw-chart-box"><canvas id="' . esc_attr( $id ) . '" role="img" aria-label="' . esc_attr( $title ) . '"></canvas></div></figure>';
 	};
@@ -87,7 +92,13 @@ function jirawat_dashboard_shortcode() {
 		</div>
 	</div>
 	<?php
-	return ob_get_clean();
+	$html = ob_get_clean();
+	if ( jirawat_is_en() ) {
+		// value เดิมเป็นภาษาไทยเพราะใช้เทียบกับข้อมูลใน CSV
+		$html = str_replace( array( '<option>ชาย', '<option>หญิง' ), array( '<option value="&#3594;&#3634;&#3618;">ชาย', '<option value="&#3627;&#3597;&#3636;&#3591;">หญิง' ), $html );
+		$html = strtr( $html, jirawat_dashboard_dict() );
+	}
+	return $html;
 }
 add_shortcode( 'jirawat_dashboard', 'jirawat_dashboard_shortcode' );
 

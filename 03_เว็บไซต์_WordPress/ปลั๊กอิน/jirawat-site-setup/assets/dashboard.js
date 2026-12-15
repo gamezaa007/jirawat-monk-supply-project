@@ -3,6 +3,11 @@
 (function () {
   const root = document.getElementById('jw-dash');
   if (!root || !window.Chart) return;
+  // คำแปล: หน้าอังกฤษส่ง window.JW_I18N มาจาก i18n/dashboard-en.php ส่วนหน้าไทยใช้ข้อความเดิม
+  const dict = window.JW_I18N || {};
+  const t = (s, v = {}) => (dict[s] || s).replace(/\{(\w+)\}/g, (m, k) => k in v ? v[k] : m).replace(/^1 respondents/, '1 respondent');
+  const ts = (list) => list.map(s => t(s));
+  const strong = (s) => `<strong>${s}</strong>`;
   const css = getComputedStyle(document.documentElement);
   const C = {
     ink: '#2A1A12', ink2: '#5C4636', line: '#E6D8BE', paper: '#FBF6EC',
@@ -15,7 +20,7 @@
   Chart.defaults.plugins.tooltip.backgroundColor = C.ink;
   Chart.defaults.plugins.tooltip.padding = 10;
 
-  const LEVEL = (x) => x >= 4.21 ? 'มากที่สุด' : x >= 3.41 ? 'มาก' : x >= 2.61 ? 'ปานกลาง' : x >= 1.81 ? 'น้อย' : 'น้อยที่สุด';
+  const LEVEL = (x) => t(x >= 4.21 ? 'มากที่สุด' : x >= 3.41 ? 'มาก' : x >= 2.61 ? 'ปานกลาง' : x >= 1.81 ? 'น้อย' : 'น้อยที่สุด');
   const fmt = (x, d = 2) => Number.isFinite(x) ? x.toFixed(d) : '–';
   const pct = (a, b) => b ? (100 * a / b) : 0;
 
@@ -50,7 +55,7 @@
       data: { labels, datasets: [{ data, backgroundColor: color, borderRadius: 4, maxBarThickness: 34 }] },
       options: {
         indexAxis: horizontal ? 'y' : 'x', responsive: true, maintainAspectRatio: false,
-        plugins: { legend: { display: false }, tooltip: { callbacks: { label: (c) => total ? `${c.raw} คน (${fmt(pct(c.raw, total), 1)}%)` : fmt(c.raw) } } },
+        plugins: { legend: { display: false }, tooltip: { callbacks: { label: (c) => total ? t('{n} คน ({p}%)', { n: c.raw, p: fmt(pct(c.raw, total), 1) }) : fmt(c.raw) } } },
         scales: {
           [horizontal ? 'x' : 'y']: { beginAtZero: true, max, grid: { color: C.line }, ticks: { precision: 0 } },
           [horizontal ? 'y' : 'x']: { grid: { display: false }, ticks: { autoSkip: false } },
@@ -64,7 +69,7 @@
       data: { labels, datasets: [{ data, backgroundColor: C.series, borderColor: C.paper, borderWidth: 3 }] },
       options: {
         responsive: true, maintainAspectRatio: false, cutout: '62%',
-        plugins: { legend: { position: 'bottom' }, tooltip: { callbacks: { label: (c) => { const t = c.dataset.data.reduce((a, b) => a + b, 0); return `${c.label}: ${c.raw} คน (${fmt(pct(c.raw, t), 1)}%)`; } } } },
+        plugins: { legend: { position: 'bottom' }, tooltip: { callbacks: { label: (c) => { const sum = c.dataset.data.reduce((a, b) => a + b, 0); return `${c.label}: ${t('{n} คน ({p}%)', { n: c.raw, p: fmt(pct(c.raw, sum), 1) })}`; } } } },
       },
     };
   }
@@ -73,7 +78,7 @@
     const g = root.querySelector('#jw-f-gender').value, a = root.querySelector('#jw-f-age').value;
     const rows = all.filter(r => (!g || r.gender === g) && (!a || r.age === a));
     const n = rows.length;
-    root.querySelector('#jw-n-filter').textContent = n === all.length ? `ทั้งหมด ${n} คน` : `แสดง ${n} จาก ${all.length} คน`;
+    root.querySelector('#jw-n-filter').textContent = n === all.length ? t('ทั้งหมด {n} คน', { n }) : t('แสดง {n} จาก {all} คน', { n, all: all.length });
 
     // KPI
     const overall = avg(rows.map(r => +r.overall));
@@ -82,29 +87,29 @@
       overall: fmt(overall), overallLv: LEVEL(overall),
       repeat: fmt(pct(rows.filter(r => r.repeat === 'กลับมาแน่นอน').length, n), 0) + '%',
       online: fmt(pct(rows.filter(r => r.online !== 'ไม่ใช้').length, n), 0) + '%',
-      gender: `ชาย ${rows.filter(r => r.gender === 'ชาย').length} · หญิง ${rows.filter(r => r.gender === 'หญิง').length}`,
+      gender: t('ชาย {m} · หญิง {f}', { m: rows.filter(r => r.gender === 'ชาย').length, f: rows.filter(r => r.gender === 'หญิง').length }),
     };
     for (const [k, v] of Object.entries(kpi)) { const el = root.querySelector(`[data-kpi="${k}"]`); if (el) el.textContent = v; }
 
     // ส่วนที่ 1
     const P1 = Object.fromEntries(S.p1.map(([k, l, o]) => [k, o]));
-    draw('jw-c-gender', donutCfg(P1.gender, countBy(rows, 'gender', P1.gender)));
-    draw('jw-c-age', barCfg(P1.age, countBy(rows, 'age', P1.age), { total: n }));
-    draw('jw-c-occupation', barCfg(P1.occupation, countBy(rows, 'occupation', P1.occupation), { horizontal: true, total: n, color: C.series[2] }));
-    draw('jw-c-income', barCfg(P1.income, countBy(rows, 'income', P1.income), { total: n, color: C.series[1] }));
-    draw('jw-c-area', donutCfg(P1.area, countBy(rows, 'area', P1.area)));
+    draw('jw-c-gender', donutCfg(ts(P1.gender), countBy(rows, 'gender', P1.gender)));
+    draw('jw-c-age', barCfg(ts(P1.age), countBy(rows, 'age', P1.age), { total: n }));
+    draw('jw-c-occupation', barCfg(ts(P1.occupation), countBy(rows, 'occupation', P1.occupation), { horizontal: true, total: n, color: C.series[2] }));
+    draw('jw-c-income', barCfg(ts(P1.income), countBy(rows, 'income', P1.income), { total: n, color: C.series[1] }));
+    draw('jw-c-area', donutCfg(ts(P1.area), countBy(rows, 'area', P1.area)));
 
     // ส่วนที่ 2
     const P2 = Object.fromEntries(S.p2.map(([k, l, o]) => [k, o]));
     const horiz = ['occasion', 'product', 'know', 'purpose', 'factor'];
     S.p2.forEach(([k, l, o], i) => {
       const id = 'jw-c-' + k; if (!document.getElementById(id)) return;
-      if (['with', 'pay', 'online', 'repeat'].includes(k)) draw(id, donutCfg(o, countBy(rows, k, o)));
-      else draw(id, barCfg(o, countBy(rows, k, o), { horizontal: horiz.includes(k), total: n, color: C.series[i % 3] }));
+      if (['with', 'pay', 'online', 'repeat'].includes(k)) draw(id, donutCfg(ts(o), countBy(rows, k, o)));
+      else draw(id, barCfg(ts(o), countBy(rows, k, o), { horizontal: horiz.includes(k), total: n, color: C.series[i % 3] }));
     });
 
     // ส่วนที่ 3
-    const aspectNames = S.p3.map(([k, name]) => name);
+    const aspectNames = S.p3.map(([k, name]) => t(name));
     const aspectAvg = S.p3.map(([k, , items]) => avg(rows.flatMap(r => items.map((_, j) => +r[`${k}_${j + 1}`]))));
     draw('jw-c-aspect', barCfg(aspectNames, aspectAvg.map(x => +x.toFixed(2)), { horizontal: true, max: 5, color: aspectAvg.map(x => x >= 4.21 ? C.series[0] : x >= 3.41 ? C.series[1] : C.series[2]) }));
     const rank1 = S.p3.map(([k]) => rows.filter(r => r[`rank_${k}`] === '1').length);
@@ -117,7 +122,7 @@
       data: {
         labels: aspectNames,
         datasets: levels.map((lv, i) => ({
-          label: `${lv} ${lvName[lv]}`, backgroundColor: stackColors[i],
+          label: `${lv} ${t(lvName[lv])}`, backgroundColor: stackColors[i],
           data: S.p3.map(([k, , items]) => { const all = rows.flatMap(r => items.map((_, j) => +r[`${k}_${j + 1}`])); return +pct(all.filter(v => v === lv).length, all.length).toFixed(1); }),
         })),
       },
@@ -128,13 +133,13 @@
       },
     });
     // ตารางรายข้อ
-    let html = '<table class="jw-table"><thead><tr><th>รายการ</th><th class="num">ค่าเฉลี่ย</th><th class="num">S.D.</th><th>ระดับ</th></tr></thead><tbody>';
+    let html = `<table class="jw-table"><thead><tr><th>${t('รายการ')}</th><th class="num">${t('ค่าเฉลี่ย')}</th><th class="num">S.D.</th><th>${t('ระดับ')}</th></tr></thead><tbody>`;
     S.p3.forEach(([k, name, items]) => {
       const all = rows.flatMap(r => items.map((_, j) => +r[`${k}_${j + 1}`]));
-      html += `<tr class="jw-row-aspect"><th>${name}</th><td class="num">${fmt(avg(all))}</td><td class="num">${fmt(sd(all))}</td><td>${LEVEL(avg(all))}</td></tr>`;
+      html += `<tr class="jw-row-aspect"><th>${t(name)}</th><td class="num">${fmt(avg(all))}</td><td class="num">${fmt(sd(all))}</td><td>${LEVEL(avg(all))}</td></tr>`;
       items.forEach((it, j) => {
         const v = rows.map(r => +r[`${k}_${j + 1}`]);
-        html += `<tr><td>${it}</td><td class="num">${fmt(avg(v))}</td><td class="num">${fmt(sd(v))}</td><td><span class="jw-meter" style="--v:${(avg(v) - 1) / 4}"></span>${LEVEL(avg(v))}</td></tr>`;
+        html += `<tr><td>${t(it)}</td><td class="num">${fmt(avg(v))}</td><td class="num">${fmt(sd(v))}</td><td><span class="jw-meter" style="--v:${(avg(v) - 1) / 4}"></span>${LEVEL(avg(v))}</td></tr>`;
       });
     });
     root.querySelector('#jw-t-sat').innerHTML = html + '</tbody></table>';
@@ -144,18 +149,18 @@
     const topProduct = P2.product[countBy(rows, 'product', P2.product).reduce((bi, v, i, arr) => v > arr[bi] ? i : bi, 0)];
     const topFreq = P2.freq[countBy(rows, 'freq', P2.freq).reduce((bi, v, i, arr) => v > arr[bi] ? i : bi, 0)];
     root.querySelector('#jw-summary').innerHTML = n ? `
-      <li>ความพึงพอใจภาพรวมต่อร้านเฉลี่ย <strong>${fmt(overall)}</strong> จาก 5 อยู่ในระดับ <strong>${LEVEL(overall)}</strong></li>
-      <li>ด้านที่ลูกค้าพึงพอใจสูงสุดคือ <strong>${aspectNames[best]}</strong> (${fmt(aspectAvg[best])}) ส่วนด้านที่ควรพัฒนาคือ <strong>${aspectNames[worst]}</strong> (${fmt(aspectAvg[worst])})</li>
-      <li>สินค้าที่ลูกค้าซื้อมากที่สุดคือ <strong>${topProduct}</strong> และส่วนใหญ่มาซื้อ <strong>${topFreq}</strong></li>
-      <li>ลูกค้า <strong>${kpi.online}</strong> สนใจสั่งซื้อออนไลน์ถ้าร้านเปิดช่องทาง และ <strong>${kpi.repeat}</strong> ตั้งใจกลับมาซื้อซ้ำแน่นอน</li>` : '<li>ไม่มีข้อมูลตามตัวกรองที่เลือก</li>';
+      <li>${t('ความพึงพอใจภาพรวมต่อร้านเฉลี่ย {score} จาก 5 อยู่ในระดับ {level}', { score: strong(fmt(overall)), level: strong(LEVEL(overall)) })}</li>
+      <li>${t('ด้านที่ลูกค้าพึงพอใจสูงสุดคือ {best} ({bestScore}) ส่วนด้านที่ควรพัฒนาคือ {worst} ({worstScore})', { best: strong(aspectNames[best]), bestScore: fmt(aspectAvg[best]), worst: strong(aspectNames[worst]), worstScore: fmt(aspectAvg[worst]) })}</li>
+      <li>${t('สินค้าที่ลูกค้าซื้อมากที่สุดคือ {product} และส่วนใหญ่มาซื้อ {freq}', { product: strong(t(topProduct)), freq: strong(t(topFreq)) })}</li>
+      <li>${t('ลูกค้า {online} สนใจสั่งซื้อออนไลน์ถ้าร้านเปิดช่องทาง และ {repeat} ตั้งใจกลับมาซื้อซ้ำแน่นอน', { online: strong(kpi.online), repeat: strong(kpi.repeat) })}</li>` : `<li>${t('ไม่มีข้อมูลตามตัวกรองที่เลือก')}</li>`;
 
     // ข้อเสนอแนะ
     const sugg = {};
     rows.forEach(r => { const s = (r.suggestion || '').trim(); if (s) sugg[s] = (sugg[s] || 0) + 1; });
     const list = Object.entries(sugg).sort((x, y) => y[1] - x[1]);
     root.querySelector('#jw-sugg').innerHTML = list.length
-      ? list.map(([s, c]) => `<li><span>${s.replace(/</g, '&lt;')}</span><b>${c} คน</b></li>`).join('')
-      : '<li><span>ยังไม่มีข้อเสนอแนะ</span></li>';
+      ? list.map(([s, c]) => `<li><span>${t(s).replace(/</g, '&lt;')}</span><b>${t('{n} คน', { n: c })}</b></li>`).join('')
+      : `<li><span>${t('ยังไม่มีข้อเสนอแนะ')}</span></li>`;
   }
 
   Promise.all([
@@ -164,12 +169,12 @@
   ]).then(([text, S]) => {
     const all = parseCSV(text);
     const age = root.querySelector('#jw-f-age');
-    S.p1.find(x => x[0] === 'age')[2].forEach(o => age.insertAdjacentHTML('beforeend', `<option>${o}</option>`));
+    S.p1.find(x => x[0] === 'age')[2].forEach(o => age.insertAdjacentHTML('beforeend', `<option value="${o}">${t(o)}</option>`));
     root.querySelectorAll('select').forEach(s => s.addEventListener('change', () => render(all, S)));
     root.querySelector('#jw-f-reset').addEventListener('click', () => { root.querySelectorAll('select').forEach(s => s.value = ''); render(all, S); });
     root.classList.add('is-ready');
     render(all, S);
   }).catch(() => {
-    root.querySelector('.jw-dash-body').innerHTML = '<p class="jw-dash-error">โหลดข้อมูลแบบสอบถามไม่สำเร็จ ตรวจว่ามีไฟล์ survey CSV อยู่ในโฟลเดอร์ assets ของปลั๊กอิน แล้วรีเฟรชหน้านี้</p>';
+    root.querySelector('.jw-dash-body').innerHTML = `<p class="jw-dash-error">${t('โหลดข้อมูลแบบสอบถามไม่สำเร็จ ตรวจว่ามีไฟล์ survey CSV อยู่ในโฟลเดอร์ assets ของปลั๊กอิน แล้วรีเฟรชหน้านี้')}</p>`;
   });
 })();

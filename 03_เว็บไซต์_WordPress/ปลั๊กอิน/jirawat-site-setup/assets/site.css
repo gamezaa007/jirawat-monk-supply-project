@@ -74,6 +74,13 @@ header.wp-block-template-part { position: sticky; top: 0; z-index: 50; }
 .jw-nav a { color: var(--jw-ink-2); text-decoration: none; padding: .3rem 0; background: linear-gradient(var(--jw-saffron), var(--jw-saffron)) left bottom / 0 1.5px no-repeat; transition: background-size .35s var(--jw-ease), color .2s; }
 .jw-nav a:hover, .jw-nav .current-menu-item a, .jw-nav a[aria-current="page"] { color: var(--jw-lacquer); background-size: 100% 1.5px; }
 .jw-nav .jw-nav-report a { color: var(--jw-lacquer); font-weight: 600; }
+/* ปุ่มสลับภาษา TH/EN */
+.jw-header .jw-nav { margin-left: auto; }
+.jw-lang { display: flex; flex: none; border: 1px solid var(--jw-gold-line); border-radius: 999px; padding: 2px; font-size: .85rem; font-weight: 600; line-height: 1; }
+.jw-lang a { display: grid; place-items: center; min-width: 2.5rem; min-height: 2rem; border-radius: 999px; color: var(--jw-ink-2); text-decoration: none; transition: background .2s, color .2s; }
+.jw-lang a:hover { color: var(--jw-lacquer); }
+.jw-lang a[aria-current] { background: var(--jw-lacquer); color: #FFF8EC; }
+.jw-lang a:focus-visible { outline: 2px solid var(--jw-saffron); outline-offset: 2px; }
 .wp-block-navigation__responsive-container.is-menu-open { background: var(--jw-paper) !important; font-family: var(--jw-display); font-size: 1.5rem; }
 
 /* ---------- ปุ่ม ---------- */
@@ -212,8 +219,9 @@ header.wp-block-template-part { position: sticky; top: 0; z-index: 50; }
 .jw-dash-error { padding: 2rem; text-align: center; background: #FCEBD0; border-radius: 8px; }
 
 /* ---------- มือถือ / แท็บเล็ต ---------- */
-@media (max-width: 1080px) {
+@media (max-width: 1279px) {
   .jw-nav { gap: 1rem !important; font-size: .92rem; }
+  .jw-brand, .jw-brand a { font-size: 1.15rem; }
 }
 @media (max-width: 960px) {
   .jw-grid { grid-template-columns: 1fr 1fr; }
@@ -244,8 +252,8 @@ header.wp-block-template-part { position: sticky; top: 0; z-index: 50; }
   .jw-brand, .jw-brand a { font-size: 1.1rem; }
 }
 
-/* แท็บเล็ต: ใช้เมนูแฮมเบอร์เกอร์ถึง 900px เพื่อไม่ให้เมนูขึ้นสองบรรทัด */
-@media (max-width: 900px) {
+/* แท็บเล็ต: ใช้เมนูแฮมเบอร์เกอร์ถึง 1180px เพื่อไม่ให้เมนู + ปุ่มภาษาขึ้นสองบรรทัด */
+@media (max-width: 1180px) {
   .jw-nav .wp-block-navigation__responsive-container-open { display: flex !important; }
   .jw-nav .wp-block-navigation__responsive-container:not(.is-menu-open) { display: none !important; }
   .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__container { gap: 1.2rem !important; }
@@ -360,4 +368,13 @@ header.wp-block-template-part { position: sticky; top: 0; z-index: 50; }
   .jw-mosaic.wp-block-gallery > .wp-block-image:nth-child(3n+2) { transform: none; }
   .jw-mosaic.wp-block-gallery > .wp-block-image:nth-child(2n) { transform: translateY(1.5rem); }
   .jw-video::before { inset: 12px -10px auto 10px; }
+}
+
+/* มือถือ: ให้ชื่อร้าน เมนู และปุ่มภาษาอยู่ในบรรทัดเดียวพอดีจอ */
+@media (max-width: 600px) {
+  .jw-header > .alignwide { gap: .7rem; }
+  .jw-header .jw-brand { min-width: 0; }
+  .jw-header .jw-brand a { display: block; white-space: normal; text-wrap: balance; font-size: 1rem; line-height: 1.35; }
+  .jw-lang { font-size: .8rem; }
+  .jw-lang a { min-width: 2.1rem; }
 }

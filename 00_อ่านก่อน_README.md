@@ -15,6 +15,14 @@
 
 > รหัสผ่านเว็บและฐานข้อมูลอยู่ในไฟล์ `รหัสผ่าน_ใช้ในเครื่องเท่านั้น.md` (ไม่ได้อัปขึ้น GitHub)
 
+## ระบบสองภาษา TH/EN
+- ใช้ปลั๊กอิน **Polylang** (ฟรี) ร่วมกับ `ปลั๊กอิน/jirawat-site-setup/i18n` ปุ่ม TH/EN อยู่ใน header ทุกหน้า หน้าอังกฤษอยู่ที่ `/jirawat/en/`
+- แก้ข้อความอังกฤษ: หน้า Pages ใน wp-admin (Home, About Us, ...) ส่วน footer อยู่ใน Template Part ชื่อ **Footer (English)**
+- แก้หน้าไทยแล้ว หน้าอังกฤษไม่เปลี่ยนตาม ต้องแก้ทั้งสองหน้า
+- คำแปล Dashboard อยู่ที่ `i18n/dashboard-en.php`
+- ติดตั้งใหม่: เปิด Polylang เพิ่มภาษาไทย (ค่าเริ่มต้น) และ English แล้วรัน `php สคริปต์แปลภาษา/create_english_pages.php <โฟลเดอร์เว็บ>`
+- `ปลั๊กอิน/mu-plugins/jirawat-share-link.php` ให้วางใน `wp-content/mu-plugins/` (ใช้กับลิงก์แชร์)
+
 ## เปิดเว็บไซต์
 1. เปิด **Laragon** > กด **Start All**
 2. เข้า **http://localhost/jirawat/** (หลังบ้าน: http://localhost/jirawat/wp-admin/)
