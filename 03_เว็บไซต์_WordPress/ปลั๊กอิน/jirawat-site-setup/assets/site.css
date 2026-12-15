@@ -252,8 +252,8 @@ header.wp-block-template-part { position: sticky; top: 0; z-index: 50; }
   .jw-brand, .jw-brand a { font-size: 1.1rem; }
 }
 
-/* แท็บเล็ต: ใช้เมนูแฮมเบอร์เกอร์ถึง 1180px เพื่อไม่ให้เมนู + ปุ่มภาษาขึ้นสองบรรทัด */
-@media (max-width: 1180px) {
+/* แท็บเล็ต: ใช้เมนูแฮมเบอร์เกอร์ถึง 960px เพื่อไม่ให้เมนู + ปุ่มภาษาขึ้นสองบรรทัด */
+@media (max-width: 960px) {
   .jw-nav .wp-block-navigation__responsive-container-open { display: flex !important; }
   .jw-nav .wp-block-navigation__responsive-container:not(.is-menu-open) { display: none !important; }
   .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__container { gap: 1.2rem !important; }
@@ -378,3 +378,94 @@ header.wp-block-template-part { position: sticky; top: 0; z-index: 50; }
   .jw-lang { font-size: .8rem; }
   .jw-lang a { min-width: 2.1rem; }
 }
+
+/* ---------- เมนู 2 ระดับ ---------- */
+.jw-header .wp-block-navigation__submenu-icon { color: var(--jw-gold); margin-left: .2em; }
+@media (min-width: 961px) {
+  .jw-header .wp-block-navigation__container { flex-wrap: nowrap; }
+  .jw-header .wp-block-navigation-item__label { white-space: nowrap; }
+  .jw-header .jw-nav .wp-block-navigation__submenu-container { min-width: 15rem; padding: .5rem; background: #FFFDF8 !important; border: 1px solid var(--jw-gold-line) !important; border-radius: 10px; box-shadow: 0 22px 44px -22px rgba(42, 26, 18, .5); gap: 0; }
+  .jw-header .jw-nav .wp-block-navigation__submenu-container a { display: block; padding: .55rem .85rem !important; border-radius: 6px; background-image: none; }
+  .jw-header .jw-nav .wp-block-navigation__submenu-container a:hover,
+  .jw-header .jw-nav .wp-block-navigation__submenu-container a:focus-visible { background-color: var(--jw-paper-2); }
+  .jw-header .jw-nav .wp-block-navigation__container > .wp-block-navigation-item:last-child > .wp-block-navigation__submenu-container { left: auto; right: 0; min-width: 11rem; }
+}
+@media (min-width: 961px) and (max-width: 1180px) {
+  .jw-header { padding-inline: 1.5rem !important; }
+  .jw-nav { gap: .85rem !important; font-size: .9rem; }
+  .jw-brand, .jw-brand a { font-size: 1.05rem; }
+  .jw-lang a { min-width: 2.1rem; }
+}
+.wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__submenu-container { align-items: center !important; padding: .4rem 0 0 !important; gap: .35rem !important; }
+.wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__submenu-container a { font-family: var(--jw-text) !important; font-size: 1.05rem !important; font-weight: 400 !important; }
+.wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__responsive-container-content { justify-content: flex-start !important; }
+#sangkhathan, #robes, #ordination-kathin, #buddha-images, #incense-candles, #flowers, #price-list, #services, #story, #interview, #map, #social { scroll-margin-top: 6rem; }
+
+/* ---------- Banner สไลด์ ---------- */
+.jw-banner { margin-top: 0 !important; background: var(--jw-lacquer-deep); overflow: hidden; }
+.jw-banner .metaslider { max-width: none !important; margin: 0 !important; }
+.jw-banner .flexslider { margin: 0 !important; background: none; border: 0; }
+.jw-banner .flexslider .slides li { position: relative; margin: 0; }
+.jw-banner .flexslider .slides li > img { width: 100%; height: clamp(440px, 76vh, 780px); object-fit: cover; }
+.jw-banner .slides li::after { content: ""; display: block !important; height: 100% !important; z-index: 1; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, rgba(42, 26, 18, .82), rgba(42, 26, 18, .45) 45%, transparent 75%), linear-gradient(180deg, transparent 55%, rgba(42, 26, 18, .6)); }
+.jw-banner .metaslider .caption-wrap { position: absolute; inset: 0; z-index: 2; display: flex; align-items: center; width: auto; background: none !important; opacity: 1; color: #F3E6CF; padding: 0; }
+.jw-banner .metaslider .caption { padding: 0 clamp(1.5rem, 8vw, 8rem); max-width: 54rem; text-align: left; line-height: inherit; font-size: 1rem; }
+.jw-slide-title { color: #FFF8EC !important; font-weight: 700 !important; font-size: clamp(2.1rem, 5vw, 4.2rem) !important; line-height: 1.2 !important; margin: 0 0 .5em !important; text-shadow: 0 2px 30px rgba(0, 0, 0, .35); }
+.jw-slide-lead { font-size: clamp(1rem, 1.5vw, 1.2rem); max-width: 34rem; margin: 0 0 1.6rem !important; line-height: 1.7; }
+.jw-slide-btn { display: inline-block; background: var(--jw-saffron); color: #2A1A12 !important; font-weight: 600; text-decoration: none !important; padding: .8em 1.7em; border-radius: 999px; transition: background .2s; }
+.jw-slide-btn:hover { background: #F0A24A; }
+.jw-banner .flexslider .flex-control-nav { bottom: 1.4rem !important; z-index: 3; margin: 0; }
+.jw-banner .flexslider .flex-control-paging li a { background: rgba(255, 248, 236, .5); box-shadow: none; width: 11px; height: 11px; }
+.jw-banner .flexslider .flex-control-paging li a.flex-active { background: var(--jw-saffron); }
+@media (max-width: 600px) { .jw-banner .flexslider .flex-direction-nav { display: none; } }
+
+/* ---------- ข่าวสาร ---------- */
+.jw-home-news { padding-block: clamp(1rem, 3vw, 2rem) clamp(2rem, 5vw, 4rem) !important; }
+.jw-home-news > h2, .jw-services > h2, .jw-prices > h2, .jw-social > h2, .jw-social > h3 { text-align: center; }
+.jw-news .wp-block-post-template { gap: 1.75rem; }
+.jw-news-card { height: 100%; background: #FFFDF8; border: 1px solid var(--jw-gold-line); border-radius: 10px; overflow: hidden; transition: transform .4s var(--jw-ease), box-shadow .4s var(--jw-ease); }
+.jw-news-card:hover { transform: translateY(-4px); box-shadow: 0 24px 40px -28px rgba(42, 26, 18, .6); }
+.jw-news-card > * { margin: 0 1.25rem .6rem !important; }
+.jw-news-card > .wp-block-post-featured-image { margin: 0 0 1.1rem !important; overflow: hidden; }
+.jw-news-card .wp-block-post-featured-image img { transition: transform 1s var(--jw-ease); }
+.jw-news-card:hover .wp-block-post-featured-image img { transform: scale(1.05); }
+.jw-news-meta { gap: .6rem .9rem !important; font-size: .85rem; color: var(--jw-ink-2); }
+.jw-news-meta .wp-block-post-terms a { background: var(--jw-lacquer); color: #FFF8EC; padding: .2rem .75rem; border-radius: 999px; text-decoration: none; }
+.jw-news-title.wp-block-post-title { font-size: 1.25rem; text-align: left; margin-top: 0 !important; }
+.jw-news-title.wp-block-post-title::after { display: none; }
+.jw-news-title a { color: var(--jw-ink); text-decoration: none; }
+.jw-news-title a:hover { color: var(--jw-lacquer); }
+.jw-news-card .wp-block-post-excerpt { color: var(--jw-ink-2); font-size: .95rem; padding-bottom: .8rem; }
+.jw-news-card .wp-block-post-excerpt p { margin: 0; }
+.jw-archive { padding-bottom: clamp(3rem, 6vw, 5rem) !important; }
+.jw-archive .wp-block-query-title { margin: 0 auto 2.5rem !important; padding-top: clamp(5rem, 9vw, 7.5rem); }
+.jw-archive > .jw-news-meta { margin: 1.4rem auto 2rem; }
+.jw-news-cover img { border-radius: 10px; }
+.jw-post-nav { margin-top: 3rem !important; padding-top: 1.5rem; border-top: 1px solid var(--jw-gold-line); font-size: .95rem; }
+@media (max-width: 900px) { .jw-news .wp-block-post-template { grid-template-columns: 1fr 1fr !important; } }
+@media (max-width: 600px) { .jw-news .wp-block-post-template { grid-template-columns: 1fr !important; } }
+
+/* ---------- ตารางราคา / เครดิต / โซเชียล ---------- */
+.jw-price { max-width: 46rem; margin: 0 auto 1.5rem !important; background: #FFFDF8; border: 1px solid var(--jw-gold-line); border-radius: 10px; overflow-x: auto; }
+.jw-price table { border-collapse: collapse; }
+.jw-price thead { border: 0; }
+.jw-price th, .jw-price td { border: 0 !important; border-bottom: 1px solid #F0E6D3 !important; padding: .7rem 1.1rem !important; text-align: left; vertical-align: top; }
+.jw-price thead th { background: var(--jw-paper-3); font-family: var(--jw-display); }
+.jw-prices .jw-price td:last-child, .jw-prices .jw-price th:last-child { text-align: right; width: 11rem; font-variant-numeric: tabular-nums; }
+.jw-prices .jw-note { text-align: center; }
+.jw-services { padding-block: clamp(3rem, 6vw, 5rem) 0 !important; }
+.jw-prose h2 { margin-top: 2.4rem !important; font-size: 1.6rem !important; }
+.jw-social .wp-block-wpzoom-blocks-social-profiles { max-width: 30rem; }
+.jw-social h3 { margin-top: 2.5rem; }
+.jw-footer .wp-block-wpzoom-blocks-social-profiles { max-width: 24rem; margin-left: 0 !important; --wpz-sp-text: #F3E6CF; --wpz-sp-bg: transparent; --wpz-sp-border-color: rgba(220, 199, 156, .3); }
+
+/* เมนูมือถือ: จัดชิดซ้ายทั้งสองระดับ ให้เห็นว่าเมนูย่อยอยู่ใต้หัวข้อใด */
+.wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__responsive-container-content,
+.wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__container,
+.wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation-item,
+.wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__submenu-container { align-items: flex-start !important; text-align: left !important; width: 100%; }
+.wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__container > .wp-block-navigation-item > a { font-size: 1.35rem; }
+.wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__container > .wp-block-navigation-item > .wp-block-navigation__submenu-container { margin: .5rem 0 0 .2rem; padding: 0 0 0 1rem !important; border-left: 2px solid var(--jw-gold-line); }
+
+/* ระยะห่างระหว่างย่อหน้า ตาราง และรายการในข่าว */
+.jw-prose > * + .jw-price { margin-top: 1.25rem !important; }

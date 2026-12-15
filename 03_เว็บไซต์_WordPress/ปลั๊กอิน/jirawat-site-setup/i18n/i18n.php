@@ -2,7 +2,7 @@
 /**
  * ระบบสองภาษา TH/EN (ทำงานร่วมกับปลั๊กอิน Polylang)
  * - ปุ่มสลับภาษาใน header ทุกหน้า
- * - เมนูเดียวใช้ได้ทั้งสองภาษา: หน้าอังกฤษจะใช้ชื่อและลิงก์ของหน้าแปลให้อัตโนมัติ
+ * - เมนูแยกตามภาษา: navigation (ไทย) และ navigation-en (อังกฤษ)
  * - footer ภาษาอังกฤษใช้ template part ชื่อ footer-en
  * - Dashboard แปลด้วยคำแปลใน dashboard-en.php
  */
@@ -55,30 +55,15 @@ add_filter( 'render_block_core/navigation', function ( $html, $block ) {
 	return false !== strpos( $class, 'jw-nav' ) ? $html . jirawat_lang_switcher() : $html;
 }, 10, 2 );
 
-/* ---------- เมนู: สลับเป็นหน้าแปลเมื่ออยู่ในภาษาอังกฤษ ---------- */
-function jirawat_translate_nav( $blocks ) {
-	foreach ( $blocks as $b ) {
-		$attrs = $b->parsed_block['attrs'] ?? array();
-		$id    = (int) ( $attrs['id'] ?? 0 );
-		$tr    = $id && 'post-type' === ( $attrs['kind'] ?? '' ) ? (int) pll_get_post( $id, 'en' ) : 0;
-		if ( $tr && 'publish' === get_post_status( $tr ) ) {
-			$attrs['id']    = $tr;
-			$attrs['url']   = get_permalink( $tr );
-			$attrs['label'] = get_the_title( $tr );
-
-			$b->parsed_block['attrs'] = $attrs;
-			$b->attributes            = array_merge( $b->attributes, $attrs );
-		}
-		if ( ! empty( $b->inner_blocks ) ) {
-			jirawat_translate_nav( $b->inner_blocks );
+/* ---------- เมนู: หน้าอังกฤษใช้เมนู navigation-en (แก้ทั้งสองเมนูได้ที่ Appearance > Editor > Navigation) ---------- */
+add_filter( 'render_block_data', function ( $block ) {
+	if ( 'core/navigation' === $block['blockName'] && false !== strpos( $block['attrs']['className'] ?? '', 'jw-nav' ) && jirawat_is_en() ) {
+		$en = get_posts( array( 'post_type' => 'wp_navigation', 'name' => 'navigation-en', 'post_status' => 'publish', 'numberposts' => 1, 'fields' => 'ids' ) );
+		if ( $en ) {
+			$block['attrs']['ref'] = $en[0];
 		}
 	}
-}
-add_filter( 'block_core_navigation_render_inner_blocks', function ( $blocks ) {
-	if ( jirawat_is_en() ) {
-		jirawat_translate_nav( $blocks );
-	}
-	return $blocks;
+	return $block;
 } );
 
 /* ---------- footer อังกฤษ ---------- */
@@ -113,3 +98,13 @@ add_action( 'save_post_page', function ( $post_id ) {
 		pll_save_post_translations( array( 'th' => $post_id, 'en' => $en[0] ) );
 	}
 }, 999 );
+
+/* ---------- วันที่ข่าวหน้าไทยแสดงเป็น พ.ศ. ---------- */
+add_filter( 'render_block_core/post-date', function ( $html ) {
+	if ( jirawat_is_en() ) {
+		return $html;
+	}
+	return preg_replace_callback( '/>([^<]*?)(\d{4})</u', function ( $m ) {
+		return '>' . $m[1] . ( (int) $m[2] + 543 ) . '<';
+	}, $html );
+} );

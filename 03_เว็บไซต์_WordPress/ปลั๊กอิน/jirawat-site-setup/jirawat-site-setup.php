@@ -231,6 +231,9 @@ function jw_media_text( $img, $alt, $inner, $flip = false, $class = 'jw-split' )
 }
 
 function jirawat_setup_run() {
+	if ( get_page_by_path( 'home' ) ) {
+		return; // มีเว็บอยู่แล้ว: ไม่สร้างทับ เพื่อไม่ให้เนื้อหาที่แก้ไว้หาย
+	}
 	kses_remove_filters(); // อนุญาต iframe/SVG ในเนื้อหาที่ปลั๊กอินสร้าง
 
 	update_option( 'blogname', 'ร้านจิรวัสสังฆภัณฑ์ โคราช' );

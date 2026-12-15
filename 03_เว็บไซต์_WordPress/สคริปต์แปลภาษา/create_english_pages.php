@@ -120,6 +120,13 @@ function jw_translate( $html, $dict, $where ) {
 	return $out;
 }
 
+// --only=products ทำเฉพาะหน้านั้น
+foreach ( $argv as $arg ) {
+	if ( 0 === strpos( $arg, '--only=' ) ) {
+		$pages = array_intersect_key( $pages, array( substr( $arg, 7 ) => 1 ) );
+	}
+}
+
 // 1) สร้างหน้าให้ครบก่อน เพื่อให้รู้ลิงก์ของทุกหน้า
 $map = array();
 foreach ( $pages as $slug => $p ) {
@@ -185,7 +192,7 @@ foreach ( $map as $slug => $r ) {
 $theme = get_stylesheet();
 $src   = get_block_template( $theme . '//footer', 'wp_template_part' );
 $old   = get_block_template( $theme . '//footer-en', 'wp_template_part' );
-if ( ! $old || $force ) {
+if ( ! $old || ( $force && count( $pages ) > 1 ) ) {
 	$data = array(
 		'post_type'    => 'wp_template_part',
 		'post_status'  => 'publish',
