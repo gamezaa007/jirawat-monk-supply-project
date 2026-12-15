@@ -16,6 +16,7 @@ define( 'JIRAWAT_URL', plugin_dir_url( __FILE__ ) );
 define( 'JIRAWAT_VER', '2.0.0' );
 
 require JIRAWAT_DIR . 'i18n/i18n.php';
+require JIRAWAT_DIR . 'shop/shop.php';
 
 register_activation_hook( __FILE__, 'jirawat_setup_run' );
 
