@@ -469,3 +469,6 @@ header.wp-block-template-part { position: sticky; top: 0; z-index: 50; }
 
 /* ระยะห่างระหว่างย่อหน้า ตาราง และรายการในข่าว */
 .jw-prose > * + .jw-price { margin-top: 1.25rem !important; }
+
+/* กดเมนูการติดต่อสถานประกอบการแล้วหัวข้อไม่ถูกแถบเมนูบัง */
+#business-contact { scroll-margin-top: 90px; }

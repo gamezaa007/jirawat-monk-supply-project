@@ -61,6 +61,7 @@
 3. `php link_gallery_images.php <โฟลเดอร์เว็บ>`
 4. `php add_shop.php <โฟลเดอร์เว็บ>`
 5. `php add_products_2.php <โฟลเดอร์เว็บ>` (สินค้าราคาโดยประมาณ 40 รายการ และจัดเป็น 6 หมวดหลัก)
+6. `php add_business_contact_menu.php <โฟลเดอร์เว็บ>` (เมนูการติดต่อสถานประกอบการ ต้องมีหัวข้อ `business-contact` ในหน้าเกี่ยวกับร้านก่อน)
 
 ที่มาและสัญญาอนุญาตของภาพประกอบสินค้าอยู่ที่ `ปลั๊กอิน/jirawat-site-setup/assets/products/credits.json` และแสดงในหน้าผู้จัดทำเว็บไซต์
 
