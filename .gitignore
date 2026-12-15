@@ -12,3 +12,14 @@ __pycache__/
 *.pyc
 desktop.ini
 Thumbs.db
+# วิดีโอและฟุตเทจขนาดใหญ่ วิดีโออ้างอิงของผู้อื่น
+04_Jirawat video/
+# ชุดส่งงาน: ส่วนที่มีฐานข้อมูล บัญชีผู้ใช้ ชื่อ รหัสนักศึกษา หรือรูปบุคคล ห้ามขึ้น repo สาธารณะ
+08_ส่งงาน/Project_GroupXX/jirawat/
+08_ส่งงาน/Project_GroupXX/SQL_*.sql
+08_ส่งงาน/Project_GroupXX/Report_*.docx
+08_ส่งงาน/Project_GroupXX/Screens_*.docx
+08_ส่งงาน/สคริปต์สร้างเอกสาร/ผู้ติดต่อ.txt
+08_ส่งงาน/*.zip
+รูปเจ้าของสถานประกอบการ.jpg
+~$*

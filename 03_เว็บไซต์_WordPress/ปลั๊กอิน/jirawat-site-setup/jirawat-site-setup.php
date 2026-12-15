@@ -260,7 +260,7 @@ function jirawat_setup_run() {
 		'<li>' . jirawat_icon( 'pin' ) . '<span>943 ต.หัวทะเล อ.เมืองนครราชสีมา<br>จ.นครราชสีมา 30000</span></li>' .
 		'<li>' . jirawat_icon( 'phone' ) . '<a href="' . $tel . '">088-479-7541</a></li>' .
 		'<li>' . jirawat_icon( 'chat' ) . '<a href="' . esc_url( $fb ) . '" target="_blank" rel="noreferrer noopener">Facebook ร้านจิรวัสสังฆภัณฑ์</a></li>' .
-		'<li>' . jirawat_icon( 'clock' ) . '<span>เวลาเปิด-ปิด โทรสอบถามที่ร้านได้เลย</span></li></ul>';
+		'<li>' . jirawat_icon( 'clock' ) . '<span>9:00 น. - 20:30 น. (สามารถโทรติดต่อทางร้านได้เลย)</span></li></ul>';
 
 	// ================= หน้าแรก =================
 	$home =
