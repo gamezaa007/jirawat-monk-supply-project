@@ -45,14 +45,15 @@ function jirawat_dashboard_shortcode() {
 	$card = function ( $id, $title, $wide = '' ) {
 		return '<figure class="jw-chart' . ( $wide ? ' is-' . $wide : '' ) . '"><figcaption>' . esc_html( $title ) . '</figcaption><div class="jw-chart-box"><canvas id="' . esc_attr( $id ) . '" role="img" aria-label="' . esc_attr( $title ) . '"></canvas></div></figure>';
 	};
+	$ver = (string) filemtime( JIRAWAT_DIR . 'assets/survey_schema.json' );
 	ob_start();
 	?>
-	<div id="jw-dash" class="jw-dash alignwide" data-csv="<?php echo esc_url( $csv ); ?>" data-schema="<?php echo esc_url( JIRAWAT_URL . 'assets/survey_schema.json' ); ?>">
+	<div id="jw-dash" class="jw-dash alignwide" data-csv="<?php echo esc_url( add_query_arg( 'v', $ver, $csv ) ); ?>" data-schema="<?php echo esc_url( add_query_arg( 'v', $ver, JIRAWAT_URL . 'assets/survey_schema.json' ) ); ?>">
 		<?php if ( ! $real ) : ?>
-			<p class="jw-dash-flag"><strong>ข้อมูลจำลอง</strong> หน้านี้ใช้ข้อมูลตัวอย่างเพื่อแสดงรูปแบบ Dashboard เท่านั้น ยังไม่ใช่ผลสำรวจลูกค้าจริง</p>
+			<p class="jw-dash-flag"><strong>ข้อมูลจำลอง</strong> หน้านี้ใช้ข้อมูลแบบสอบถามที่สุ่มขึ้น 110 ชุด เพื่อฝึกวิเคราะห์และแสดงรูปแบบ Dashboard เท่านั้น ไม่ใช่คำตอบจากลูกค้าจริง</p>
 		<?php endif; ?>
 		<div class="jw-dash-bar">
-			<label>เพศ <select id="jw-f-gender"><option value="">ทั้งหมด</option><option>ชาย</option><option>หญิง</option></select></label>
+			<label>เพศ <select id="jw-f-gender"><option value="">ทั้งหมด</option></select></label>
 			<label>อายุ <select id="jw-f-age"><option value="">ทุกช่วงอายุ</option></select></label>
 			<button type="button" id="jw-f-reset">ล้างตัวกรอง</button>
 			<span id="jw-n-filter" class="jw-dash-count" aria-live="polite"></span>
@@ -62,41 +63,41 @@ function jirawat_dashboard_shortcode() {
 				<div><span>ผู้ตอบแบบสอบถาม</span><strong data-kpi="n">–</strong><small data-kpi="gender"></small></div>
 				<div><span>ความพึงพอใจภาพรวม</span><strong data-kpi="overall">–</strong><small>ระดับ <b data-kpi="overallLv"></b> (เต็ม 5)</small></div>
 				<div><span>จะกลับมาซื้อซ้ำแน่นอน</span><strong data-kpi="repeat">–</strong><small>ของผู้ตอบทั้งหมด</small></div>
-				<div><span>สนใจสั่งซื้อออนไลน์</span><strong data-kpi="online">–</strong><small>ตอบ "ใช้แน่นอน" หรือ "อาจจะใช้"</small></div>
+				<div><span>จะแนะนำร้านให้คนอื่น</span><strong data-kpi="recommend">–</strong><small>ของผู้ตอบทั้งหมด</small></div>
 			</div>
 
 			<section class="jw-dash-sec"><h3>สรุปผลสำคัญ</h3><ul id="jw-summary" class="jw-summary"></ul></section>
 
 			<section class="jw-dash-sec"><h3>ส่วนที่ 1 · ข้อมูลทั่วไปของผู้ตอบ</h3><div class="jw-grid">
-				<?php echo $card( 'jw-c-gender', 'เพศ' ) . $card( 'jw-c-age', 'ช่วงอายุ' ) . $card( 'jw-c-area', 'ที่พักอาศัย' ) . $card( 'jw-c-occupation', 'อาชีพ', 'wide' ) . $card( 'jw-c-income', 'รายได้ต่อเดือน' ); ?>
+				<?php echo $card( 'jw-c-gender', 'เพศ' ) . $card( 'jw-c-age', 'ช่วงอายุ', 'wide' ) . $card( 'jw-c-occupation', 'อาชีพ', 'wide' ) . $card( 'jw-c-income', 'รายได้ต่อเดือน' ); ?>
 			</div></section>
 
-			<section class="jw-dash-sec"><h3>ส่วนที่ 2 · พฤติกรรมของลูกค้า</h3><div class="jw-grid">
+			<section class="jw-dash-sec"><h3>ส่วนที่ 2 · พฤติกรรมการซื้อ</h3><div class="jw-grid">
 				<?php
-				echo $card( 'jw-c-freq', 'ความถี่ในการซื้อ' ) . $card( 'jw-c-product', 'ประเภทสินค้าที่ซื้อมากที่สุด', 'wide' ) .
-					$card( 'jw-c-occasion', 'โอกาสที่ซื้อบ่อยที่สุด', 'wide' ) . $card( 'jw-c-spend', 'ค่าใช้จ่ายต่อครั้ง' ) .
-					$card( 'jw-c-time', 'ช่วงเวลาที่มาร้าน' ) . $card( 'jw-c-with', 'มาซื้อกับใคร' ) . $card( 'jw-c-pay', 'ช่องทางชำระเงิน' ) .
-					$card( 'jw-c-know', 'รู้จักร้านจากช่องทางใด', 'wide' ) . $card( 'jw-c-online', 'ถ้ามีช่องทางออนไลน์' ) .
-					$card( 'jw-c-purpose', 'จุดประสงค์ในการซื้อ', 'wide' ) . $card( 'jw-c-repeat', 'การกลับมาซื้อซ้ำ' ) .
-					$card( 'jw-c-factor', 'ปัจจัยที่เลือกซื้อร้านนี้', 'full' );
+				echo $card( 'jw-c-freq', 'ความถี่ในการซื้อ', 'wide' ) . $card( 'jw-c-pay', 'ช่องทางชำระเงิน' ) .
+					$card( 'jw-c-product', 'สินค้าที่ซื้อบ่อยที่สุด', 'wide' ) . $card( 'jw-c-time', 'ช่วงเวลาที่มาซื้อ' ) .
+					$card( 'jw-c-purpose', 'วัตถุประสงค์', 'wide' ) . $card( 'jw-c-spend', 'ค่าใช้จ่ายต่อครั้ง' ) .
+					$card( 'jw-c-know', 'ช่องทางที่รู้จักร้าน', 'wide' ) . $card( 'jw-c-repeat', 'จะกลับมาซื้ออีกไหม' ) .
+					$card( 'jw-c-reason', 'เหตุผลหลักที่เลือกร้าน', 'wide' ) . $card( 'jw-c-recommend', 'จะแนะนำร้านไหม' );
 				?>
 			</div></section>
 
-			<section class="jw-dash-sec"><h3>ส่วนที่ 3 · ความพึงพอใจของลูกค้า</h3><div class="jw-grid">
-				<?php echo $card( 'jw-c-aspect', 'คะแนนเฉลี่ยรายด้าน (เต็ม 5)', 'wide' ) . $card( 'jw-c-rank', 'ด้านที่ถูกจัดเป็นอันดับ 1 (คน)' ) . $card( 'jw-c-stack', 'สัดส่วนระดับความพึงพอใจในแต่ละด้าน', 'full' ); ?>
+			<section class="jw-dash-sec"><h3>ส่วนที่ 3 · ความพึงพอใจ (1-5)</h3><div class="jw-grid">
+				<?php echo $card( 'jw-c-aspect', 'คะแนนเฉลี่ยแต่ละข้อ (เต็ม 5)', 'full' ) . $card( 'jw-c-stack', 'สัดส่วนคะแนนในแต่ละข้อ', 'full' ); ?>
 			</div>
 			<div class="jw-table-wrap" id="jw-t-sat"></div>
 			<p class="jw-note">เกณฑ์แปลผล: 4.21–5.00 มากที่สุด · 3.41–4.20 มาก · 2.61–3.40 ปานกลาง · 1.81–2.60 น้อย · 1.00–1.80 น้อยที่สุด</p>
 			</section>
 
-			<section class="jw-dash-sec"><h3>ส่วนที่ 4 · ข้อเสนอแนะจากลูกค้า</h3><ul id="jw-sugg" class="jw-sugg"></ul></section>
+			<section class="jw-dash-sec"><h3>ส่วนที่ 4 · ข้อเสนอแนะ</h3><div class="jw-grid jw-grid-2">
+				<div><h4>สินค้า/บริการที่อยากให้เพิ่ม</h4><ul id="jw-want" class="jw-sugg"></ul></div>
+				<div><h4>ข้อเสนอแนะ</h4><ul id="jw-sugg" class="jw-sugg"></ul></div>
+			</div></section>
 		</div>
 	</div>
 	<?php
 	$html = ob_get_clean();
 	if ( jirawat_is_en() ) {
-		// value เดิมเป็นภาษาไทยเพราะใช้เทียบกับข้อมูลใน CSV
-		$html = str_replace( array( '<option>ชาย', '<option>หญิง' ), array( '<option value="&#3594;&#3634;&#3618;">ชาย', '<option value="&#3627;&#3597;&#3636;&#3591;">หญิง' ), $html );
 		$html = strtr( $html, jirawat_dashboard_dict() );
 	}
 	return $html;
