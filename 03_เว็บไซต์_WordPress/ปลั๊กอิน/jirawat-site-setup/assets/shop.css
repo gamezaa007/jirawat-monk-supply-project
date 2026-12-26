@@ -26,6 +26,7 @@
 .jw-add { font: inherit; font-weight: 600; font-size: .95rem; color: #FFF8EC; background: var(--jw-lacquer); border: 0; border-radius: 999px; padding: .6rem; cursor: pointer; }
 .jw-add:hover { background: var(--jw-lacquer-deep); }
 .jw-add.is-added { background: #3F6B3A; }
+.jw-shop .jw-photo-note { text-align: center; max-width: 46rem; margin: 0 auto 1.8rem; padding: .7rem 1.1rem; border-left: 4px solid #C77A1B; background: #FFF6E9; border-radius: 6px; color: var(--jw-ink-2); font-size: .95rem; }
 .jw-shop .jw-note { text-align: center; color: var(--jw-ink-2); font-size: .92rem; max-width: 44rem; margin: 0 auto; }
 @media (max-width: 1100px) { .jw-items { grid-template-columns: repeat(3, 1fr); } }
 @media (max-width: 760px) {

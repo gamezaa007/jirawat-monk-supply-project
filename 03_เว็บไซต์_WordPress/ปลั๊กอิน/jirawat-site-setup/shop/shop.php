@@ -182,7 +182,8 @@ add_shortcode( 'jirawat_shop', function () {
 		$body .= '<section class="jw-shop-cat" id="cat-' . $slug . '" data-cat="' . $slug . '"><h3>' . $name . ' <small>' . $n . $t( ' รายการ', $n > 1 ? ' items' : ' item' ) . '</small></h3>' . $list . '</section>';
 	}
 	$tabs .= '<button type="button" class="jw-chip" data-cat="" aria-pressed="true">' . $t( 'ดูทั้งหมด', 'Show all' ) . '</button>';
-	return '<div class="jw-shop alignwide"><div class="jw-chips" role="group" aria-label="' . $t( 'เลือกหมวดสินค้า', 'Choose a category' ) . '">' . $tabs . '</div>' . $body . '<p class="jw-note">' . $t( 'ราคาที่มีคำว่า "ประมาณ" เป็นราคาอ้างอิง ราคาจริงขึ้นอยู่กับรุ่นและขนาด โปรดยืนยันกับทางร้านก่อนสั่งซื้อ บางรูปเป็นภาพประกอบ สินค้าจริงอาจต่างจากในภาพ', 'Prices marked "approx." are a guide. The final price depends on model and size, so please confirm with the shop before ordering. Some photos are for illustration and the actual item may differ.' ) . '</p></div>';
+	$photo_note = '<p class="jw-photo-note">' . $t( 'รูปสินค้าในหน้านี้ใช้เพื่อประกอบการทำเว็บไซต์เท่านั้น หากต้องการดูสินค้าจริง สอบถามได้ที่หน้าร้านหรือทางโซเชียลมีเดียของร้านได้เลย', 'The product photos on this page are used only for building this website. To see the actual products, please ask at the shop or contact us on social media.' ) . '</p>';
+	return '<div class="jw-shop alignwide">' . $photo_note . '<div class="jw-chips" role="group" aria-label="' . $t( 'เลือกหมวดสินค้า', 'Choose a category' ) . '">' . $tabs . '</div>' . $body . '<p class="jw-note">' . $t( 'ราคาที่มีคำว่า "ประมาณ" เป็นราคาอ้างอิง ราคาจริงขึ้นอยู่กับรุ่นและขนาด โปรดยืนยันกับทางร้านก่อนสั่งซื้อ รูปสินค้าเป็นภาพประกอบ สินค้าจริงอาจต่างจากในภาพ', 'Prices marked "approx." are a guide. The final price depends on model and size, so please confirm with the shop before ordering. Product photos are for illustration and the actual item may differ.' ) . '</p></div>';
 } );
 
 /* ---------- ที่มาของภาพประกอบสินค้า ---------- */
