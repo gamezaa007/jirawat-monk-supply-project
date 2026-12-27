@@ -17,15 +17,15 @@ jobs:
       - name: ดึงโค้ด
         uses: actions/checkout@v5
 
-      # ข้าม etc/ เพราะเป็น phpMyAdmin ที่มากับ Laragon ไม่ใช่โค้ดของโปรเจกต์
+      # ข้าม 98_เครื่องมือ_phpMyAdmin/ เพราะเป็น phpMyAdmin ที่มากับ Laragon ไม่ใช่โค้ดของโปรเจกต์
       - name: ตรวจ syntax PHP
-        run: find . -path ./etc -prune -o -name '*.php' -print0 | xargs -0 -n1 php -l
+        run: find . -path ./98_เครื่องมือ_phpMyAdmin -prune -o -name '*.php' -print0 | xargs -0 -n1 php -l
 
       - name: ตรวจ syntax Python
-        run: find . -path ./etc -prune -o -name '*.py' -print0 | xargs -0 python3 -m py_compile
+        run: find . -path ./98_เครื่องมือ_phpMyAdmin -prune -o -name '*.py' -print0 | xargs -0 python3 -m py_compile
 
       - name: ตรวจ syntax JavaScript
-        run: find . -path ./etc -prune -o \( -name '*.js' -o -name '*.mjs' \) -print0 | xargs -0 -n1 node --check
+        run: find . -path ./98_เครื่องมือ_phpMyAdmin -prune -o \( -name '*.js' -o -name '*.mjs' \) -print0 | xargs -0 -n1 node --check
 
       - name: ตรวจไฟล์ JSON
-        run: find . -path ./etc -prune -o -name '*.json' -print0 | xargs -0 -I{} sh -c 'python3 -m json.tool "$1" > /dev/null' _ {}
+        run: find . -path ./98_เครื่องมือ_phpMyAdmin -prune -o -name '*.json' -print0 | xargs -0 -I{} sh -c 'python3 -m json.tool "$1" > /dev/null' _ {}
