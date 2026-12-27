@@ -491,3 +491,11 @@ header.wp-block-template-part { position: sticky; top: 0; z-index: 50; }
 }
 
 @media (max-width: 700px) { .jw-grid.jw-grid-2 { grid-template-columns: 1fr; } }
+/* การ์ดสมาชิกหน้าผู้จัดทำ (เปลี่ยนรูปได้ใน wp-admin) */
+.jw-team { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; margin: 1.25rem auto 2.5rem !important; max-width: min(960px, 100%) !important; }
+.jw-team > .jw-member { min-width: 0; overflow-wrap: anywhere; margin: 0; background: #fff; border: 1px solid var(--jw-gold-line); border-radius: 10px; padding: 1.2rem 1rem 1.1rem; text-align: center; }
+.jw-member .jw-member-photo { margin: 0 auto .8rem; }
+.jw-member .jw-member-photo img { display: block; width: 150px; height: 150px; margin: 0 auto; object-fit: cover; border-radius: 50%; border: 3px solid #F3E9D7; }
+.jw-member .jw-member-name { margin: 0; line-height: 1.4; }
+.jw-member .jw-member-meta { margin: .25rem 0 0; font-size: .9rem; color: var(--jw-ink-2); }
+@media (max-width: 780px) { .jw-team { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; } .jw-team > .jw-member { padding: 1rem .6rem; } .jw-member .jw-member-photo img { width: 110px; height: 110px; } }
