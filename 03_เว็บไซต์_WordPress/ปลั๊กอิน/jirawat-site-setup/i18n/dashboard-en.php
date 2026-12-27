@@ -181,7 +181,7 @@ return array(
 	'อยากให้มีโปรโมชันช่วงเข้าพรรษา' => 'I would like promotions around Buddhist Lent',
 	'อยากให้ลง Facebook บ่อยขึ้น' => 'I would like more frequent Facebook posts',
 	'อยากให้เปิดสั่งของทาง LINE' => 'I would like to be able to order via LINE',
-	// แบบสอบถาม 110 ชุด (ไฟล์ข้อมูลลูกค้า110 คน.xlsx)
+	// แบบสอบถาม 110 ชุด (ไฟล์ข้อมูลแบบสอบถาม_110คน_ข้อมูลจำลอง.xlsx)
 	'หน้านี้ใช้ข้อมูลแบบสอบถามที่สุ่มขึ้น 110 ชุด เพื่อฝึกวิเคราะห์และแสดงรูปแบบ Dashboard เท่านั้น ไม่ใช่คำตอบจากลูกค้าจริง' => 'This page uses 110 randomly generated questionnaire responses for analysis practice and to demonstrate the dashboard only. They are not answers from real customers.',
 	'จะแนะนำร้านให้คนอื่น' => 'Would recommend the shop',
 	'ส่วนที่ 2 · พฤติกรรมการซื้อ' => 'Part 2 · Buying behaviour',
