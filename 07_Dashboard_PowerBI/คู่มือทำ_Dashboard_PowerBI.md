@@ -1,7 +1,7 @@
 # คู่มือทำ Dashboard ใน Power BI — ร้านจิรวัสสังฆภัณฑ์ โคราช (วิชา 1101033)
 
-> ⚠ ไฟล์ใน `data/` ตอนนี้สร้างจาก **ข้อมูลจำลอง** (`survey_SIMULATED.csv`) เพื่อจัดหน้า dashboard ให้เสร็จก่อนเท่านั้น
-> เมื่อได้ผลแบบสอบถามจริงแล้ว ให้ทำตามหัวข้อ "สลับเป็นข้อมูลจริง" ด้านล่าง แล้วกด Refresh กราฟทั้งหมดจะเปลี่ยนตามเอง
+> ไฟล์ใน `data/` สร้างจากคำตอบ Google Form 104 ชุด (23-29 ธ.ค. 2569) ไม่นับคำตอบทดลอง 1 ชุด
+> คอลัมน์ `batch_24dec` บอกว่าคำตอบอยู่ในชุดวันที่ 24 ธ.ค. เวลา 13:38-14:03 น. (36 ชุด) หรือไม่ ใช้เทียบผลแบบรวมและไม่รวมชุดนี้ ให้ตรงกับหมายเหตุในหน้ารายงานบนเว็บ
 
 ## 0. ติดตั้ง Power BI Desktop (ฟรี)
 เปิด PowerShell แล้ววาง:
@@ -12,12 +12,11 @@ winget install --id Microsoft.PowerBI -e
 
 ## 1. โหลดข้อมูล
 1. เปิด Power BI Desktop > **Get data > Text/CSV**
-2. เลือกไฟล์ใน `07_Dashboard_PowerBI\data\` ทีละไฟล์: `Respondents.csv`, `Satisfaction.csv`, `AspectRanking.csv`, `OptionOrder.csv`, `ScoreLevels.csv`
+2. เลือกไฟล์ใน `07_Dashboard_PowerBI\data\` ทีละไฟล์: `Respondents.csv`, `Satisfaction.csv`, `OptionOrder.csv`, `ScoreLevels.csv`
 3. หน้าต่าง preview: File Origin = **65001: Unicode (UTF-8)** > กด **Load**
 
 ## 2. ความสัมพันธ์ (Model view)
 - `Respondents[id]` 1 ── * `Satisfaction[id]`
-- `Respondents[id]` 1 ── * `AspectRanking[id]`
 - `ScoreLevels[score]` 1 ── * `Satisfaction[score]`
 - Cross filter direction: Single (ค่าเริ่มต้น)
 
@@ -25,7 +24,7 @@ winget install --id Microsoft.PowerBI -e
 ใน Power Query (Transform data) ตาราง Respondents:
 - ช่วงอายุ ความถี่ ค่าใช้จ่าย ฯลฯ ให้ Merge กับ `OptionOrder` (question + option) เพื่อดึง `option_order`
 - หรือง่ายกว่า: ใน visual กด `...` > Sort axis > เลือกเรียงตามที่ต้องการ
-- ตาราง Satisfaction: เลือกคอลัมน์ `aspect` > Column tools > **Sort by column = aspect_order**
+- ตาราง Satisfaction: เลือกคอลัมน์ `item` > Column tools > **Sort by column = item_no**
 
 ## 4. Measures
 Modeling > New measure > คัดลอกจากไฟล์ `measures.dax` ทีละอัน
@@ -37,43 +36,41 @@ Modeling > New measure > คัดลอกจากไฟล์ `measures.dax` 
 | ตำแหน่ง | Visual | ข้อมูล |
 |---|---|---|
 | บนสุด | Text box ชื่อ "Dashboard ความพึงพอใจลูกค้า ร้านจิรวัสสังฆภัณฑ์ โคราช" + Card `[ป้ายแหล่งข้อมูล]` | |
-| แถว KPI | Card x4 | `[จำนวนผู้ตอบ]`, `[ความพึงพอใจภาพรวมต่อร้าน]`, `[ร้อยละกลับมาซื้อซ้ำแน่นอน]`, `[ร้อยละสนใจสั่งออนไลน์]` |
+| แถว KPI | Card x4 | `[จำนวนผู้ตอบ]`, `[ความพึงพอใจภาพรวมต่อร้าน]`, `[ร้อยละกลับมาซื้อซ้ำแน่นอน]`, `[ร้อยละแนะนำร้าน]` |
 | ซ้าย | Donut | Legend = gender, Values = `[จำนวนผู้ตอบ]` |
 | กลาง | Clustered column | X = age, Y = `[จำนวนผู้ตอบ]`, Legend = gender |
 | ขวา | Bar | Y = occupation, X = `[จำนวนผู้ตอบ]` |
-| ล่าง | Bar + Pie | income, area |
-| Slicer | Dropdown | gender, age (วางไว้ทุกหน้า: View > Sync slicers) |
+| ล่าง | Bar | income |
+| Slicer | Dropdown | gender, age, batch_24dec (วางไว้ทุกหน้า: View > Sync slicers) |
 
 ### หน้า 2 — พฤติกรรมลูกค้า (ส่วนที่ 2)
-- Bar: freq, occasion, product, spend, time (Values = `[จำนวนผู้ตอบ]`, แสดง Data label เป็น % ด้วย `[ร้อยละ]`)
-- Donut: with, know, pay
-- Funnel/Bar: factor (ปัจจัยที่เลือกร้าน)
+- Bar: freq, product, purpose, spend, time (Values = `[จำนวนผู้ตอบ]`, แสดง Data label เป็น % ด้วย `[ร้อยละ]`)
+- Donut: know, pay, repeat, recommend
+- Bar: reason (เหตุผลหลักที่เลือกร้าน)
 - Stacked bar 100%: Y = product, Legend = age → ดูว่าแต่ละวัยซื้ออะไร
-- Matrix: Rows = occasion, Columns = spend, Values = `[จำนวนผู้ตอบ]` (เปิด Conditional formatting > Background color)
+- Matrix: Rows = purpose, Columns = spend, Values = `[จำนวนผู้ตอบ]` (เปิด Conditional formatting > Background color)
 
 ### หน้า 3 — ความพึงพอใจ (ส่วนที่ 3)
-- Clustered bar: Y = Satisfaction[aspect], X = `[คะแนนเฉลี่ยรายข้อ (ไม่รวมภาพรวมด้าน)]` (ตั้งแกน 1–5)
-- Matrix: Rows = aspect > item, Values = `[คะแนนเฉลี่ย]`, `[ค่าเบี่ยงเบนมาตรฐาน]`, `[ระดับความพึงพอใจ]`
-  (Filter: item_no ≤ 5 / Conditional formatting > Data bars)
-- 100% Stacked bar: Y = aspect, X = count of id, Legend = ScoreLevels[level] → สัดส่วนคนให้ 1–5
-- Column: X = AspectRanking[aspect], Y = `[จำนวนที่จัดเป็นอันดับ 1]` → ด้านที่ลูกค้าให้ความสำคัญที่สุด
+- Clustered bar: Y = Satisfaction[item], X = `[คะแนนเฉลี่ย]` (ตั้งแกน 1–5)
+- Matrix: Rows = item, Values = `[คะแนนเฉลี่ย]`, `[ค่าเบี่ยงเบนมาตรฐาน]`, `[ระดับความพึงพอใจ]` (Conditional formatting > Data bars)
+- 100% Stacked bar: Y = item, X = count of id, Legend = ScoreLevels[level] → สัดส่วนคนให้ 1–5
+- Card x4 เทียบผลไม่นับชุด 24 ธ.ค.: measure ที่ลงท้ายว่า (ไม่นับชุด 24 ธ.ค.) ใน `measures.dax`
 - Gauge: `[ความพึงพอใจภาพรวมต่อร้าน]` Min 1, Max 5, Target 4
 
 ### หน้า 4 — ข้อเสนอแนะ (ส่วนที่ 4)
-- Table: suggestion (Filter: suggestion is not blank)
-- Word cloud (Visualizations > Get more visuals > "Word Cloud") จากคอลัมน์ suggestion
+- Table: want และ suggestion (Filter: is not blank)
+- ส่วนใหญ่เว้นว่าง จึงใช้ตารางดีกว่า Word cloud
 - Text box สรุปข้อค้นพบ 3–5 ข้อ เช่น ด้านที่ได้คะแนนต่ำสุด → ข้อเสนอแนะต่อร้าน
 
 เกณฑ์แปลผลค่าเฉลี่ย (ใส่เป็น Text box): 4.21–5.00 มากที่สุด, 3.41–4.20 มาก, 2.61–3.40 ปานกลาง, 1.81–2.60 น้อย, 1.00–1.80 น้อยที่สุด
 
-## 6. สลับเป็นข้อมูลจริง
-1. Export ผลจาก Google Form เป็น CSV (Responses > ไอคอน Sheets > File > Download > .csv)
-2. เปลี่ยนชื่อหัวคอลัมน์ให้ตรงกับ `06_แบบสอบถาม\ข้อมูล\survey_template.csv` แล้วบันทึกเป็น `06_แบบสอบถาม\ข้อมูล\survey.csv`
-3. รัน:
+## 6. อัปเดตเมื่อมีคำตอบเพิ่ม
+1. ดาวน์โหลดคำตอบจาก Google Form เป็น CSV (การตอบกลับ > เมนูจุดสามจุด > ดาวน์โหลดคำตอบ) แล้วบันทึกทับ `06_แบบสอบถาม\ข้อมูล\ผลแบบสอบถาม_GoogleForm_105ชุด.csv`
+2. รัน:
    ```powershell
-   python "06_แบบสอบถาม\สคริปต์\prep_powerbi.py" "06_แบบสอบถาม\ข้อมูล\survey.csv"
+   python "06_แบบสอบถาม\สคริปต์\prep_powerbi_googleform.py"
    ```
-4. เปิด Power BI > Home > **Refresh** — ป้ายบนหัวจะเปลี่ยนจาก "ข้อมูลจำลอง" เป็น "ข้อมูลจากแบบสอบถามลูกค้า n = …"
+3. เปิด Power BI > Home > **Refresh**
 
 ## 7. นำขึ้นเว็บ (เมนู "รายงาน")
 - **Publish** (ต้องใช้บัญชี Microsoft ของมหาวิทยาลัย) > เปิดรายงานใน app.powerbi.com > File > Embed report > **Publish to web** > คัดลอกโค้ด `<iframe …>`
