@@ -256,12 +256,13 @@ return array(
 	'อยากให้มีที่จอดรถเพิ่ม' => 'More parking',
 	'ติดป้ายราคาให้ชัดเจน' => 'Clearer price labels',
 	// ผลแบบสอบถาม Google Form (29 ธ.ค. 2569)
-	'ข้อมูลจากแบบสอบถามออนไลน์ (Google Form) 104 ชุด ระหว่างวันที่ 23 ถึง 29 ธันวาคม 2569 ไม่นับคำตอบทดลองกรอก 1 ชุด' => 'Data from 104 online questionnaire responses (Google Form) collected 23 to 29 December 2026, excluding 1 test entry.',
+	'ข้อมูลจากแบบสอบถามออนไลน์ (Google Form) 117 ชุด ระหว่างวันที่ 23 ถึง 29 ธันวาคม 2569 ไม่นับคำตอบทดลองกรอก 1 ชุด' => 'Data from 117 online questionnaire responses (Google Form) collected 23 to 29 December 2026, excluding 1 test entry.',
 	'หมายเหตุข้อมูล' => 'Data note',
-	'คำตอบ 36 ชุดในวันที่ 24 ธันวาคม 2569 เวลา 13:38 ถึง 14:03 น. ส่งเข้ามาทุก 20 ถึง 25 วินาที และบางชุดมีคำตอบที่ขัดกัน เช่น อายุต่ำกว่า 20 ปีแต่เกษียณแล้ว ถ้าไม่นับชุดนี้จะเหลือ 68 ชุด ความพึงพอใจภาพรวม 4.59 จะกลับมาซื้อซ้ำแน่นอน 96% และจะแนะนำร้าน 99% (เมื่อรวมทุกชุด 4.23, 76% และ 77%)' => '36 responses on 24 December 2026, 13:38 to 14:03, arrived every 20 to 25 seconds, and some contain contradictory answers, such as under 20 years old but retired. Without this set, 68 responses remain, with overall satisfaction 4.59, 96% certain to return and 99% would recommend the shop (all responses: 4.23, 76% and 77%).',
+	'คำตอบ 36 ชุดในวันที่ 24 ธันวาคม 2569 เวลา 13:38 ถึง 14:03 น. ส่งเข้ามาทุก 20 ถึง 25 วินาที และบางชุดมีคำตอบที่ขัดกัน เช่น อายุต่ำกว่า 20 ปีแต่เกษียณแล้ว ถ้าไม่นับชุดนี้จะเหลือ 81 ชุด ความพึงพอใจภาพรวม 4.56 จะกลับมาซื้อซ้ำแน่นอน 88% และจะแนะนำร้าน 96% (เมื่อรวมทุกชุด 4.25, 73% และ 78%)' => '36 responses on 24 December 2026, 13:38 to 14:03, arrived every 20 to 25 seconds, and some contain contradictory answers, such as under 20 years old but retired. Without this set, 81 responses remain, with overall satisfaction 4.56, 88% certain to return and 96% would recommend the shop (all responses: 4.25, 73% and 78%).',
 	'ดอกไม้ไหว้พระ' => 'Flowers for worship',
 	'อยากให้เพิ่มสินค้าเครื่องสังฆภัณฑ์ให้มีความหลากหลาย และมีชุดสังฆทานสำเร็จรูปหลายราคา' => 'More variety of monk supplies, and ready-made offering sets at several price levels',
 	'อยากให้ร้านรักษาคุณภาพสินค้า ราคาเหมาะสม บริการดี และมีสินค้าให้เลือกครบครันค่ะ' => 'Please keep the product quality, fair prices, good service and a full range of products',
 	'สินค้าที่หลากหลาย' => 'A wider variety of products',
 	'ราคาเหมาะสมกับคุณภาพ' => 'Prices are fair for the quality',
+	'เป็นร้านที่ดีมาก' => 'A very good shop',
 );

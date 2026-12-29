@@ -1,14 +1,14 @@
 # -*- coding: utf-8 -*-
 """สร้างตาราง Power BI จากไฟล์คำตอบ Google Form
 วิธีใช้:  python prep_powerbi_googleform.py
-อ่าน 06_แบบสอบถาม/ข้อมูล/ผลแบบสอบถาม_GoogleForm_105ชุด.csv
+อ่าน 06_แบบสอบถาม/ข้อมูล/ผลแบบสอบถาม_GoogleForm_118ชุด.csv
 เขียน 07_Dashboard_PowerBI/data/ (Respondents, Satisfaction, OptionOrder, ScoreLevels)
 ตัดคำตอบที่เขียนว่า "ทดสอบ" และคงเวลาส่งตามจริง
 คอลัมน์ batch_24dec = "ใช่" สำหรับคำตอบวันที่ 24 ธ.ค. 2569 เวลา 13:38-14:03 น. (ดูหมายเหตุข้อมูลในหน้ารายงาน)
 """
 import csv, json, pathlib, re, datetime
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-SRC = ROOT / "06_แบบสอบถาม" / "ข้อมูล" / "ผลแบบสอบถาม_GoogleForm_105ชุด.csv"
+SRC = ROOT / "06_แบบสอบถาม" / "ข้อมูล" / "ผลแบบสอบถาม_GoogleForm_118ชุด.csv"
 SCHEMA = ROOT / "03_เว็บไซต์_WordPress" / "ปลั๊กอิน" / "jirawat-site-setup" / "assets" / "survey_schema.json"
 OUT = ROOT / "07_Dashboard_PowerBI" / "data"
 OUT.mkdir(parents=True, exist_ok=True)
@@ -17,7 +17,7 @@ KEYS = ["gender", "age", "occupation", "income", "freq", "product", "purpose", "
         "know", "reason", "pay", "time", "repeat", "recommend"]
 ITEMS = ["ความหลากหลายของสินค้า", "ราคา", "คุณภาพสินค้า", "ความสุภาพของพนักงาน", "การให้คำแนะนำ",
          "ความรวดเร็ว", "การจัดวางสินค้า", "ความสะอาดและบรรยากาศ", "ที่ตั้งและที่จอดรถ", "ความสะดวกการชำระเงิน"]
-EMPTY = {"", "-", "ไม่มี", "ไม้มี"}
+EMPTY = {"", "-", "ไม่มี", "ไม้มี", "ไม่มีค่ะ", "ไม่มีครับ", "ไม่มีที่อยากให้เพิ่ม"}
 
 
 def when(s):

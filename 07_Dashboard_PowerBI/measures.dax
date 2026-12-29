@@ -1,5 +1,5 @@
 // ===== DAX Measures สำหรับ Dashboard ร้านจิรวัสสังฆภัณฑ์ โคราช =====
-// ข้อมูล: คำตอบ Google Form 104 ชุด (23-29 ธ.ค. 2569) ในโฟลเดอร์ data/
+// ข้อมูล: คำตอบ Google Form 117 ชุด (23-29 ธ.ค. 2569) ในโฟลเดอร์ data/
 // วิธีใส่: Modeling > New measure > วางทีละอัน (สร้างในตาราง Respondents หรือสร้างตาราง _Measures แยกก็ได้)
 
 จำนวนผู้ตอบ = DISTINCTCOUNT ( Respondents[id] )
