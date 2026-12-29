@@ -1,0 +1,53 @@
+table Satisfaction
+	lineageTag: c7829948-4ae8-4807-ac68-b22af1e45d3e
+
+	measure คะแนนเฉลี่ย = AVERAGE ( Satisfaction[score] )
+		formatString: 0.00
+		lineageTag: e61f5c55-5fff-4b5a-9fba-28eec35ab7af
+
+	measure ค่าเบี่ยงเบนมาตรฐาน = STDEV.S ( Satisfaction[score] )
+		formatString: 0.00
+		lineageTag: cbc9a903-c042-417c-a2a3-2f3d5e6498b8
+
+	measure ระดับความพึงพอใจ = VAR x = [คะแนนเฉลี่ย] RETURN SWITCH ( TRUE (), ISBLANK ( x ), BLANK (), x >= 4.21, "มากที่สุด", x >= 3.41, "มาก", x >= 2.61, "ปานกลาง", x >= 1.81, "น้อย", "น้อยที่สุด" )
+		lineageTag: ffb6e96b-b8e0-459d-b6e1-4fde371444cb
+
+	measure จำนวนคำตอบ = COUNTROWS ( Satisfaction )
+		formatString: 0
+		lineageTag: ff49ce6c-fa80-4145-9080-3891df0f7c62
+
+	column id
+		dataType: int64
+		lineageTag: d2a8498a-5150-4352-851b-3c6ae2c2a67c
+		summarizeBy: none
+		sourceColumn: id
+
+	column item_no
+		dataType: int64
+		lineageTag: e13faa89-1c26-4209-b140-e3a79c978491
+		summarizeBy: none
+		sourceColumn: item_no
+
+	column item
+		dataType: string
+		lineageTag: a0f6f2b7-162b-4670-b147-30aa9a21b1cc
+		summarizeBy: none
+		sourceColumn: item
+		sortByColumn: item_no
+
+	column score
+		dataType: int64
+		lineageTag: 1eb8923e-7a29-47ac-8e5f-1b1fd83dbc47
+		summarizeBy: none
+		sourceColumn: score
+
+	partition Satisfaction = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\setth\OneDrive\Desktop\Proj\07_Dashboard_PowerBI\data\Satisfaction.csv"), [Delimiter=",", Columns=4, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"id", Int64.Type}, {"item_no", Int64.Type}, {"item", type text}, {"score", Int64.Type}})
+				in
+				    Typed
+

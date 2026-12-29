@@ -1,0 +1,75 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "c25529f811e14ed9a848",
+  "position": {
+    "x": 640,
+    "y": 480,
+    "z": 12000,
+    "height": 220,
+    "width": 600
+  },
+  "visual": {
+    "visualType": "donutChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Respondents"
+                    }
+                  },
+                  "Property": "batch_24dec"
+                }
+              },
+              "queryRef": "Respondents.batch_24dec",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Respondents"
+                    }
+                  },
+                  "Property": "จำนวนผู้ตอบ"
+                }
+              },
+              "queryRef": "Respondents.จำนวนผู้ตอบ"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'อยู่ในชุดคำตอบวันที่ 24 ธ.ค. 13:38-14:03 น. หรือไม่'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "e93de80f17534858a093",
+  "position": {
+    "x": 20,
+    "y": 100,
+    "z": 3000,
+    "height": 380,
+    "width": 600
+  },
+  "visual": {
+    "visualType": "clusteredBarChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Satisfaction"
+                    }
+                  },
+                  "Property": "item"
+                }
+              },
+              "queryRef": "Satisfaction.item",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Satisfaction"
+                    }
+                  },
+                  "Property": "คะแนนเฉลี่ย"
+                }
+              },
+              "queryRef": "Satisfaction.คะแนนเฉลี่ย"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'คะแนนเฉลี่ยแต่ละข้อ (เต็ม 5)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

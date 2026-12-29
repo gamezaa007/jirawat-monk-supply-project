@@ -1,0 +1,37 @@
+table OptionOrder
+	lineageTag: f62791f2-6f04-4d95-82ce-b930f1265221
+
+	column question
+		dataType: string
+		lineageTag: 64c10248-f9bb-42d9-99ce-cd29f4c0281a
+		summarizeBy: none
+		sourceColumn: question
+
+	column question_label
+		dataType: string
+		lineageTag: 97b7af1e-2ea0-4559-94cb-c17d79b8f48d
+		summarizeBy: none
+		sourceColumn: question_label
+
+	column option
+		dataType: string
+		lineageTag: 124b9508-70aa-440d-af29-490541061168
+		summarizeBy: none
+		sourceColumn: option
+
+	column option_order
+		dataType: int64
+		lineageTag: 92ef3206-1c30-433c-9c08-803e4abbcbef
+		summarizeBy: none
+		sourceColumn: option_order
+
+	partition OptionOrder = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\setth\OneDrive\Desktop\Proj\07_Dashboard_PowerBI\data\OptionOrder.csv"), [Delimiter=",", Columns=4, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"question", type text}, {"question_label", type text}, {"option", type text}, {"option_order", Int64.Type}})
+				in
+				    Typed
+

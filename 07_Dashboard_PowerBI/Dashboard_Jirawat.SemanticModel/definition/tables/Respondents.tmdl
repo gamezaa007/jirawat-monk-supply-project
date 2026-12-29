@@ -1,0 +1,184 @@
+table Respondents
+	lineageTag: 98b687e2-8172-412c-80d1-a0a0f785b0aa
+
+	measure จำนวนผู้ตอบ = DISTINCTCOUNT ( Respondents[id] )
+		formatString: 0
+		lineageTag: 6535c665-feeb-4616-9f89-ba32d4e80199
+
+	measure ร้อยละ = DIVIDE ( [จำนวนผู้ตอบ], CALCULATE ( [จำนวนผู้ตอบ], ALLSELECTED ( Respondents ) ) )
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: bfe85e2c-08ee-40e3-9805-bb6c86019eed
+
+	measure ความพึงพอใจภาพรวมต่อร้าน = AVERAGE ( Respondents[overall] )
+		formatString: 0.00
+		lineageTag: 55db4bfa-a4fc-4ec8-91da-a69948863521
+
+	measure ร้อยละกลับมาซื้อซ้ำแน่นอน = DIVIDE ( CALCULATE ( [จำนวนผู้ตอบ], Respondents[repeat] = "กลับมาแน่นอน" ), [จำนวนผู้ตอบ] )
+		formatString: 0%;-0%;0%
+		lineageTag: 33f36e46-55e0-4557-ad68-5872ff7198e7
+
+	measure ร้อยละแนะนำร้าน = DIVIDE ( CALCULATE ( [จำนวนผู้ตอบ], Respondents[recommend] = "แนะนำ" ), [จำนวนผู้ตอบ] )
+		formatString: 0%;-0%;0%
+		lineageTag: 721292fe-a9a8-4514-bfef-cad7f30e0ae8
+
+	measure 'จำนวนผู้ตอบ (ไม่นับชุด 24 ธ.ค.)' = CALCULATE ( [จำนวนผู้ตอบ], Respondents[batch_24dec] = "ไม่ใช่" )
+		formatString: 0
+		lineageTag: 708fbdc9-a190-4b9f-b277-134f8d5f78be
+
+	measure 'ความพึงพอใจภาพรวม (ไม่นับชุด 24 ธ.ค.)' = CALCULATE ( [ความพึงพอใจภาพรวมต่อร้าน], Respondents[batch_24dec] = "ไม่ใช่" )
+		formatString: 0.00
+		lineageTag: d1a87920-3403-4b40-a8f8-d8b200db3605
+
+	measure 'ร้อยละกลับมาซื้อซ้ำ (ไม่นับชุด 24 ธ.ค.)' = CALCULATE ( [ร้อยละกลับมาซื้อซ้ำแน่นอน], Respondents[batch_24dec] = "ไม่ใช่" )
+		formatString: 0%;-0%;0%
+		lineageTag: 83e0c7f1-1e8c-498b-bfef-0d310765863c
+
+	measure 'ร้อยละแนะนำร้าน (ไม่นับชุด 24 ธ.ค.)' = CALCULATE ( [ร้อยละแนะนำร้าน], Respondents[batch_24dec] = "ไม่ใช่" )
+		formatString: 0%;-0%;0%
+		lineageTag: de9ddac4-dd66-4e6c-994f-8bc5d5d2b85e
+
+	measure ป้ายแหล่งข้อมูล = "ข้อมูลจากแบบสอบถาม Google Form n = " & [จำนวนผู้ตอบ] & " ชุด (23-29 ธ.ค. 2569)"
+		lineageTag: ccae99de-560e-40d5-9e1b-8817f4cc36e1
+
+	column id
+		dataType: int64
+		lineageTag: 45557ed8-e9a6-4901-81e8-5e86d43cee90
+		summarizeBy: none
+		sourceColumn: id
+
+	column submitted
+		dataType: string
+		lineageTag: 495c91a0-4fbf-4cc9-a2f7-934a01380e17
+		summarizeBy: none
+		sourceColumn: submitted
+
+	column date
+		dataType: string
+		lineageTag: 24bfef32-f9e1-4129-b941-f2f493a0f06e
+		summarizeBy: none
+		sourceColumn: date
+
+	column gender
+		dataType: string
+		lineageTag: 405d988c-f99b-4b8d-8c60-8494e4ba0bcd
+		summarizeBy: none
+		sourceColumn: gender
+
+	column age
+		dataType: string
+		lineageTag: 39e901de-8624-42a5-b41a-6c409d7588e5
+		summarizeBy: none
+		sourceColumn: age
+
+	column occupation
+		dataType: string
+		lineageTag: d67fe789-ed7c-4063-a825-243a39c36751
+		summarizeBy: none
+		sourceColumn: occupation
+
+	column income
+		dataType: string
+		lineageTag: 048f7076-649f-4681-ac65-eb7ccefe00b9
+		summarizeBy: none
+		sourceColumn: income
+
+	column freq
+		dataType: string
+		lineageTag: 5264abcc-caa3-4d39-bd47-82040e717a60
+		summarizeBy: none
+		sourceColumn: freq
+
+	column product
+		dataType: string
+		lineageTag: b06d9d90-0059-41b8-b560-a22c62840818
+		summarizeBy: none
+		sourceColumn: product
+
+	column purpose
+		dataType: string
+		lineageTag: 2c329a2d-1720-4bf7-8c50-690ab838d9a7
+		summarizeBy: none
+		sourceColumn: purpose
+
+	column spend
+		dataType: string
+		lineageTag: f3ac9df5-e06b-4334-a1a5-e96bebe032d1
+		summarizeBy: none
+		sourceColumn: spend
+
+	column know
+		dataType: string
+		lineageTag: 7f3c2d50-6e2f-40dc-99a6-3e0dfa93f083
+		summarizeBy: none
+		sourceColumn: know
+
+	column reason
+		dataType: string
+		lineageTag: 8f66f849-4be6-493b-ad80-2482c61c8b4e
+		summarizeBy: none
+		sourceColumn: reason
+
+	column pay
+		dataType: string
+		lineageTag: 3f999896-2b5b-4a09-83cf-d3d6080ea9a3
+		summarizeBy: none
+		sourceColumn: pay
+
+	column time
+		dataType: string
+		lineageTag: ae65d335-e834-47d2-9a50-8d5317fdbbc7
+		summarizeBy: none
+		sourceColumn: time
+
+	column repeat
+		dataType: string
+		lineageTag: f8bed939-7326-46ae-ad31-4db278b80b96
+		summarizeBy: none
+		sourceColumn: repeat
+
+	column recommend
+		dataType: string
+		lineageTag: 32ac95eb-3bbb-448c-9cb5-bb5dfc1f1326
+		summarizeBy: none
+		sourceColumn: recommend
+
+	column overall
+		dataType: int64
+		lineageTag: 6d5d4d36-e6fd-43e4-8be5-fab63838d416
+		summarizeBy: none
+		sourceColumn: overall
+
+	column want
+		dataType: string
+		lineageTag: d6e9ec3d-197b-4b64-a0bb-04501fb7f199
+		summarizeBy: none
+		sourceColumn: want
+
+	column suggestion
+		dataType: string
+		lineageTag: 67ea8905-2c4e-40b8-bf2b-8640c3b71fdd
+		summarizeBy: none
+		sourceColumn: suggestion
+
+	column data_source
+		dataType: string
+		lineageTag: f4096cd8-175c-4deb-943d-fcea1405b887
+		summarizeBy: none
+		sourceColumn: data_source
+
+	column batch_24dec
+		dataType: string
+		lineageTag: c481876f-a39d-4fb0-9303-7c5e8c1c0da0
+		summarizeBy: none
+		sourceColumn: batch_24dec
+
+	partition Respondents = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\setth\OneDrive\Desktop\Proj\07_Dashboard_PowerBI\data\Respondents.csv"), [Delimiter=",", Columns=22, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"id", Int64.Type}, {"submitted", type text}, {"date", type text}, {"gender", type text}, {"age", type text}, {"occupation", type text}, {"income", type text}, {"freq", type text}, {"product", type text}, {"purpose", type text}, {"spend", type text}, {"know", type text}, {"reason", type text}, {"pay", type text}, {"time", type text}, {"repeat", type text}, {"recommend", type text}, {"overall", Int64.Type}, {"want", type text}, {"suggestion", type text}, {"data_source", type text}, {"batch_24dec", type text}})
+				in
+				    Typed
+

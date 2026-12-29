@@ -1,0 +1,96 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "b1aea22a49de43edaa28",
+  "position": {
+    "x": 630,
+    "y": 100,
+    "z": 4000,
+    "height": 380,
+    "width": 610
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Satisfaction"
+                    }
+                  },
+                  "Property": "item"
+                }
+              },
+              "queryRef": "Satisfaction.item"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Satisfaction"
+                    }
+                  },
+                  "Property": "คะแนนเฉลี่ย"
+                }
+              },
+              "queryRef": "Satisfaction.คะแนนเฉลี่ย"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Satisfaction"
+                    }
+                  },
+                  "Property": "ค่าเบี่ยงเบนมาตรฐาน"
+                }
+              },
+              "queryRef": "Satisfaction.ค่าเบี่ยงเบนมาตรฐาน"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Satisfaction"
+                    }
+                  },
+                  "Property": "ระดับความพึงพอใจ"
+                }
+              },
+              "queryRef": "Satisfaction.ระดับความพึงพอใจ"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'ตารางค่าเฉลี่ย S.D. และระดับ'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

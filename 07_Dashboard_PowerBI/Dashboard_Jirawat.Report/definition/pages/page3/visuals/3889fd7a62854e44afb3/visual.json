@@ -1,0 +1,57 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "3889fd7a62854e44afb3",
+  "position": {
+    "x": 940,
+    "y": 605,
+    "z": 9000,
+    "height": 110,
+    "width": 290
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Respondents"
+                    }
+                  },
+                  "Property": "ร้อยละแนะนำร้าน (ไม่นับชุด 24 ธ.ค.)"
+                }
+              },
+              "queryRef": "Respondents.ร้อยละแนะนำร้าน (ไม่นับชุด 24 ธ.ค.)"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'แนะนำร้าน ไม่นับชุด 24 ธ.ค.'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

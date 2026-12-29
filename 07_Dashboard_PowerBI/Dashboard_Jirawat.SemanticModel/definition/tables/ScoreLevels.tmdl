@@ -1,0 +1,25 @@
+table ScoreLevels
+	lineageTag: 29a922ff-f424-440f-ac87-48d623c80d41
+
+	column score
+		dataType: int64
+		lineageTag: 9b1fb397-b1c9-4625-8ca9-60b195d6cd30
+		summarizeBy: none
+		sourceColumn: score
+
+	column level
+		dataType: string
+		lineageTag: 758e165d-eb0c-4fa0-b93b-3ae5946367fb
+		summarizeBy: none
+		sourceColumn: level
+
+	partition ScoreLevels = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\setth\OneDrive\Desktop\Proj\07_Dashboard_PowerBI\data\ScoreLevels.csv"), [Delimiter=",", Columns=2, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"score", Int64.Type}, {"level", type text}})
+				in
+				    Typed
+

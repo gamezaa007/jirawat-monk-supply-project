@@ -1,0 +1,92 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "9271405a05ce437ca961",
+  "position": {
+    "x": 20,
+    "y": 490,
+    "z": 5000,
+    "height": 220,
+    "width": 600
+  },
+  "visual": {
+    "visualType": "hundredPercentStackedBarChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Satisfaction"
+                    }
+                  },
+                  "Property": "item"
+                }
+              },
+              "queryRef": "Satisfaction.item",
+              "active": true
+            }
+          ]
+        },
+        "Series": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ScoreLevels"
+                    }
+                  },
+                  "Property": "level"
+                }
+              },
+              "queryRef": "ScoreLevels.level"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Satisfaction"
+                    }
+                  },
+                  "Property": "จำนวนคำตอบ"
+                }
+              },
+              "queryRef": "Satisfaction.จำนวนคำตอบ"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'สัดส่วนคะแนน 1-5 ในแต่ละข้อ'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

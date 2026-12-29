@@ -1,0 +1,8 @@
+relationship rel_sat_resp
+	fromColumn: Satisfaction.id
+	toColumn: Respondents.id
+
+relationship rel_sat_level
+	fromColumn: Satisfaction.score
+	toColumn: ScoreLevels.score
+

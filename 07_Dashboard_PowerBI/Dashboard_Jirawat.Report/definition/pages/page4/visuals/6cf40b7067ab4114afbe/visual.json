@@ -1,0 +1,37 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "6cf40b7067ab4114afbe",
+  "position": {
+    "x": 20,
+    "y": 520,
+    "z": 3000,
+    "height": 40,
+    "width": 1220
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "เกณฑ์แปลผลค่าเฉลี่ย: 4.21-5.00 มากที่สุด · 3.41-4.20 มาก · 2.61-3.40 ปานกลาง · 1.81-2.60 น้อย · 1.00-1.80 น้อยที่สุด",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "fontWeight": "normal",
+                      "color": "#5A2A0C"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}
