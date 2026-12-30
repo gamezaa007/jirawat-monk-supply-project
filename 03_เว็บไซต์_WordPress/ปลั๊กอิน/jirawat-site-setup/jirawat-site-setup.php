@@ -50,10 +50,9 @@ function jirawat_dashboard_shortcode() {
 	?>
 	<div id="jw-dash" class="jw-dash alignwide" data-csv="<?php echo esc_url( add_query_arg( 'v', $ver, $csv ) ); ?>" data-schema="<?php echo esc_url( add_query_arg( 'v', $ver, JIRAWAT_URL . 'assets/survey_schema.json' ) ); ?>">
 		<?php if ( ! $real ) : ?>
-			<p class="jw-dash-flag"><strong>ข้อมูลจำลอง</strong> หน้านี้ใช้ข้อมูลแบบสอบถามที่สุ่มขึ้น 110 ชุด เพื่อฝึกวิเคราะห์และแสดงรูปแบบ Dashboard เท่านั้น ไม่ใช่คำตอบจากลูกค้าจริง</p>
+			<p class="jw-dash-flag"><strong></strong> </p>
 		<?php else : ?>
-			<p class="jw-dash-src">ข้อมูลจากแบบสอบถามออนไลน์ (Google Form) 117 ชุด ระหว่างวันที่ 23 ถึง 29 ธันวาคม 2569 ไม่นับคำตอบทดลองกรอก 1 ชุด</p>
-			<p class="jw-dash-note"><strong>หมายเหตุข้อมูล</strong> คำตอบ 36 ชุดในวันที่ 24 ธันวาคม 2569 เวลา 13:38 ถึง 14:03 น. ส่งเข้ามาทุก 20 ถึง 25 วินาที และบางชุดมีคำตอบที่ขัดกัน เช่น อายุต่ำกว่า 20 ปีแต่เกษียณแล้ว ถ้าไม่นับชุดนี้จะเหลือ 81 ชุด ความพึงพอใจภาพรวม 4.56 จะกลับมาซื้อซ้ำแน่นอน 88% และจะแนะนำร้าน 96% (เมื่อรวมทุกชุด 4.25, 73% และ 78%)</p>
+			<p class="jw-dash-src">ข้อมูลจากแบบสอบถามออนไลน์ (Google Form) 100 ชุด ระหว่างวันที่ 23 ถึง 30 ธันวาคม 2569 ไม่นับคำตอบทดลองกรอก 1 ชุด และคำตอบ 36 ชุดของวันที่ 24 ธันวาคม 2569 ที่ส่งเข้ามาถี่ผิดปกติ</p>
 		<?php endif; ?>
 		<div class="jw-dash-bar">
 			<label>เพศ <select id="jw-f-gender"><option value="">ทั้งหมด</option></select></label>

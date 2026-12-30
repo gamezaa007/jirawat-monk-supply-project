@@ -21,23 +21,7 @@ table Respondents
 		formatString: 0%;-0%;0%
 		lineageTag: 721292fe-a9a8-4514-bfef-cad7f30e0ae8
 
-	measure 'จำนวนผู้ตอบ (ไม่นับชุด 24 ธ.ค.)' = CALCULATE ( [จำนวนผู้ตอบ], Respondents[batch_24dec] = "ไม่ใช่" )
-		formatString: 0
-		lineageTag: 708fbdc9-a190-4b9f-b277-134f8d5f78be
-
-	measure 'ความพึงพอใจภาพรวม (ไม่นับชุด 24 ธ.ค.)' = CALCULATE ( [ความพึงพอใจภาพรวมต่อร้าน], Respondents[batch_24dec] = "ไม่ใช่" )
-		formatString: 0.00
-		lineageTag: d1a87920-3403-4b40-a8f8-d8b200db3605
-
-	measure 'ร้อยละกลับมาซื้อซ้ำ (ไม่นับชุด 24 ธ.ค.)' = CALCULATE ( [ร้อยละกลับมาซื้อซ้ำแน่นอน], Respondents[batch_24dec] = "ไม่ใช่" )
-		formatString: 0%;-0%;0%
-		lineageTag: 83e0c7f1-1e8c-498b-bfef-0d310765863c
-
-	measure 'ร้อยละแนะนำร้าน (ไม่นับชุด 24 ธ.ค.)' = CALCULATE ( [ร้อยละแนะนำร้าน], Respondents[batch_24dec] = "ไม่ใช่" )
-		formatString: 0%;-0%;0%
-		lineageTag: de9ddac4-dd66-4e6c-994f-8bc5d5d2b85e
-
-	measure ป้ายแหล่งข้อมูล = "ข้อมูลจากแบบสอบถาม Google Form n = " & [จำนวนผู้ตอบ] & " ชุด (23-29 ธ.ค. 2569)"
+	measure ป้ายแหล่งข้อมูล = "ข้อมูลจากแบบสอบถาม Google Form n = " & [จำนวนผู้ตอบ] & " ชุด (23-30 ธ.ค. 2569)"
 		lineageTag: ccae99de-560e-40d5-9e1b-8817f4cc36e1
 
 	column id
@@ -166,19 +150,13 @@ table Respondents
 		summarizeBy: none
 		sourceColumn: data_source
 
-	column batch_24dec
-		dataType: string
-		lineageTag: c481876f-a39d-4fb0-9303-7c5e8c1c0da0
-		summarizeBy: none
-		sourceColumn: batch_24dec
-
 	partition Respondents = m
 		mode: import
 		source =
 				let
-				    Source = Csv.Document(File.Contents("C:\Users\setth\OneDrive\Desktop\Proj\07_Dashboard_PowerBI\data\Respondents.csv"), [Delimiter=",", Columns=22, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Source = Csv.Document(File.Contents("C:\Users\setth\OneDrive\Desktop\Proj\07_Dashboard_PowerBI\data\Respondents.csv"), [Delimiter=",", Columns=21, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
 				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
-				    Typed = Table.TransformColumnTypes(Promoted, {{"id", Int64.Type}, {"submitted", type text}, {"date", type text}, {"gender", type text}, {"age", type text}, {"occupation", type text}, {"income", type text}, {"freq", type text}, {"product", type text}, {"purpose", type text}, {"spend", type text}, {"know", type text}, {"reason", type text}, {"pay", type text}, {"time", type text}, {"repeat", type text}, {"recommend", type text}, {"overall", Int64.Type}, {"want", type text}, {"suggestion", type text}, {"data_source", type text}, {"batch_24dec", type text}})
+				    Typed = Table.TransformColumnTypes(Promoted, {{"id", Int64.Type}, {"submitted", type text}, {"date", type text}, {"gender", type text}, {"age", type text}, {"occupation", type text}, {"income", type text}, {"freq", type text}, {"product", type text}, {"purpose", type text}, {"spend", type text}, {"know", type text}, {"reason", type text}, {"pay", type text}, {"time", type text}, {"repeat", type text}, {"recommend", type text}, {"overall", Int64.Type}, {"want", type text}, {"suggestion", type text}, {"data_source", type text}})
 				in
 				    Typed
 

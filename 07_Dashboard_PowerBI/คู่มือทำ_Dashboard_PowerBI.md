@@ -1,7 +1,7 @@
 # คู่มือทำ Dashboard ใน Power BI — ร้านจิรวัสสังฆภัณฑ์ โคราช (วิชา 1101033)
 
-> ไฟล์ใน `data/` สร้างจากคำตอบ Google Form 117 ชุด (23-29 ธ.ค. 2569) ไม่นับคำตอบทดลอง 1 ชุด
-> คอลัมน์ `batch_24dec` บอกว่าคำตอบอยู่ในชุดวันที่ 24 ธ.ค. เวลา 13:38-14:03 น. (36 ชุด) หรือไม่ ใช้เทียบผลแบบรวมและไม่รวมชุดนี้ ให้ตรงกับหมายเหตุในหน้ารายงานบนเว็บ
+> ไฟล์ใน `data/` สร้างจากคำตอบ Google Form 100 ชุด (23-30 ธ.ค. 2569) ไม่นับคำตอบทดลอง 1 ชุด
+> ไม่นับคำตอบ 36 ชุดของวันที่ 24 ธ.ค. เวลา 13:38-14:03 น. ที่ส่งเข้ามาถี่ผิดปกติ (ตัดออกในสคริปต์ prep_powerbi_googleform.py)
 
 ## เปิด Dashboard ที่ทำไว้แล้ว
 ดับเบิลคลิกไฟล์ `07_Dashboard_PowerBI\Dashboard_Jirawat.pbip` แล้วกด **Refresh** มี 4 หน้า ตามส่วนที่ 1-4 ของแบบสอบถาม
@@ -46,7 +46,7 @@ Modeling > New measure > คัดลอกจากไฟล์ `measures.dax` 
 | กลาง | Clustered column | X = age, Y = `[จำนวนผู้ตอบ]`, Legend = gender |
 | ขวา | Bar | Y = occupation, X = `[จำนวนผู้ตอบ]` |
 | ล่าง | Bar | income |
-| Slicer | Dropdown | gender, age, batch_24dec (วางไว้ทุกหน้า: View > Sync slicers) |
+| Slicer | Dropdown | gender, age (วางไว้ทุกหน้า: View > Sync slicers) |
 
 ### หน้า 2 — พฤติกรรมลูกค้า (ส่วนที่ 2)
 - Bar: freq, product, purpose, spend, time (Values = `[จำนวนผู้ตอบ]`, แสดง Data label เป็น % ด้วย `[ร้อยละ]`)
@@ -59,7 +59,6 @@ Modeling > New measure > คัดลอกจากไฟล์ `measures.dax` 
 - Clustered bar: Y = Satisfaction[item], X = `[คะแนนเฉลี่ย]` (ตั้งแกน 1–5)
 - Matrix: Rows = item, Values = `[คะแนนเฉลี่ย]`, `[ค่าเบี่ยงเบนมาตรฐาน]`, `[ระดับความพึงพอใจ]` (Conditional formatting > Data bars)
 - 100% Stacked bar: Y = item, X = count of id, Legend = ScoreLevels[level] → สัดส่วนคนให้ 1–5
-- Card x4 เทียบผลไม่นับชุด 24 ธ.ค.: measure ที่ลงท้ายว่า (ไม่นับชุด 24 ธ.ค.) ใน `measures.dax`
 - Gauge: `[ความพึงพอใจภาพรวมต่อร้าน]` Min 1, Max 5, Target 4
 
 ### หน้า 4 — ข้อเสนอแนะ (ส่วนที่ 4)
